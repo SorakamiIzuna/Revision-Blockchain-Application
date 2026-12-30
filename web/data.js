@@ -1,5 +1,31 @@
 /* global window */
 window.CODEX_DATA = {
+  navGroups: [
+    { type: "single", lessonId: "lecture-1" },
+    { type: "single", lessonId: "lecture-2" },
+    {
+      type: "group",
+      id: "group-l3",
+      icon: "L3",
+      title: "Lecture 3: BFT & PoS",
+      lessonIds: ["lecture-3-1", "lecture-3-2", "lecture-3-3", "lecture-3-4"]
+    },
+    {
+      type: "group",
+      id: "group-l4",
+      icon: "L4",
+      title: "Lecture 4: Thực thi & Mở rộng",
+      lessonIds: ["lecture-4-1", "lecture-4-2", "lecture-4-3", "lecture-4-4"]
+    },
+    {
+      type: "group",
+      id: "group-l5",
+      icon: "L5",
+      title: "Lecture 5: Ví & Smart Account",
+      lessonIds: ["lecture-5-1", "lecture-5-2"]
+    },
+    { type: "single", lessonId: "fair-exchange" }
+  ],
   lessons: [
     {
       id: "lecture-1",
@@ -7,20 +33,27 @@ window.CODEX_DATA = {
       navTitle: "Nền móng & Mật mã",
       navSub: "Lecture 1",
       title: "Nền móng Blockchain và bộ công cụ mật mã",
-      summary: "Hiểu cách hàng nghìn máy tính xa lạ giữ chung một cuốn sổ giao dịch giống hệt nhau bằng hàm băm, cây Merkle và chữ ký số.",
+      summary: "Hiểu cách hàng nghìn máy tính xa lạ giữ chung một cuốn sổ giao dịch giống hệt nhau bằng hàm băm, cam kết có muối, cây Merkle và chữ ký số.",
       source: "Lecture1.md (31 slides, FIT HCMUS)",
-      analogyTitle: "Ẩn dụ: Cuốn sổ chung của lớp học",
-      analogyText: "Hãy tưởng tượng cả lớp cùng ghi quỹ vào một cuốn sổ. Nếu chỉ một thủ quỹ cầm sổ, cả lớp phải tin tuyệt đối người đó không sửa số. Nếu ai cũng tự giữ một bản và tự ghi, sổ nhanh chóng bị phân nhánh. Giao thức Blockchain đặt ra ba luật rõ ràng: ai được đề xuất trang mới, làm sao chọn lịch sử duy nhất khi có đề xuất cạnh tranh, và khi nào một dòng ghi được xem là ổn định.",
+      analogyTitle: "Ẩn dụ: Cuốn sổ chung của lớp học (Shared Notebook)",
+      analogyText: "Hãy tưởng tượng cả lớp cùng ghi quỹ vào một cuốn sổ chung. Nếu chỉ giao cho một biên tập viên duy nhất, mọi người phải tin tuyệt đối người đó không gian lận, không sửa số. Nếu nhiều biên tập viên tự ghi độc lập, các phiên bản dễ bị phân nhánh. Giao thức Blockchain đặt ra ba luật rõ ràng: ai được đề xuất trang mới, làm sao chọn lịch sử hợp lệ duy nhất khi có đề xuất cạnh tranh, và khi nào một dòng ghi trở nên ổn định.",
       sections: [
         {
           heading: "Nhật ký nhân bản và máy trạng thái tất định",
           html: `
-            <p>Blockchain mô hình hóa sổ cái như một nhật ký giao dịch có thứ tự (Replicated Log). Mọi máy tính (replica) đều tuân thủ cùng một quy luật đơn giản:</p>
-            <div class="formula-strip">Trạng thái đầu giống nhau + Thứ tự giao dịch hợp lệ giống nhau + Thực thi tất định = Trạng thái cuối giống nhau</div>
+            <p>Blockchain mô hình hóa sổ cái như một <strong>nhật ký giao dịch có thứ tự (Replicated Log)</strong> theo nguyên lý <em>State Machine Replication</em>:</p>
+            <div class="formula-strip">Cùng trạng thái ban đầu + Cùng thứ tự giao dịch hợp lệ + Quy tắc thực thi tất định = Cùng trạng thái cuối</div>
             <ul>
-              <li><strong>Thực thi tất định (Deterministic execution):</strong> Không có yếu tố may rủi. Máy tính ở Việt Nam hay ở Mỹ khi chạy lại cùng danh sách giao dịch đều tính ra đúng một số dư.</li>
-              <li><strong>Điều kiện mạng khắc nghiệt:</strong> Thông điệp có thể bị trễ, đến sai thứ tự, hoặc mạng bị phân vùng (network partition) làm đứt liên lạc tạm thời.</li>
-              <li><strong>Ba kiểu nút tham gia (Fault model):</strong> Correct (trung thực, làm đúng luật), Crash-faulty (tắt đột ngột hoặc đơ nhưng không lừa đảo), và Byzantine (nguy hiểm nhất: nói hai lời equivocate, giấu thông điệp withhold, hoặc gửi dữ liệu rác).</li>
+              <li><strong>Thực thi tất định (Deterministic execution):</strong> Không có yếu tố ngẫu nhiên cục bộ hay may rủi. Máy tính ở Việt Nam hay ở Mỹ chạy cùng danh sách giao dịch đều tính ra đúng một trạng thái cuối.</li>
+              <li><strong>Tạm thời bất đồng ở ngọn:</strong> Các bản sao (replica) có thể tạm thời chưa thống nhất ở những mục mới nhất; giao thức <em>đồng thuận (consensus)</em> quyết định mục nào trở nên ổn định.</li>
+              <li><strong>Điều kiện mạng khắc nghiệt:</strong> Thông điệp có thể bị trễ, đến sai thứ tự, phân vùng mạng (network partition), hoặc nút bị ngắt kết nối, khởi động lại, tụt lại phía sau.</li>
+              <li><strong>Mô hình lỗi (Fault model):</strong>
+                <ul>
+                  <li><em>Correct replica:</em> Tuân thủ đúng giao thức và kiểm tra hợp lệ mọi thông điệp nhận được.</li>
+                  <li><em>Crash-faulty replica:</em> Dừng tham gia đột ngột (có thể phục hồi sau), nhưng không lừa đảo.</li>
+                  <li><em>Byzantine replica:</em> Hành xử tùy ý: nói hai lời (equivocate), giấu thông điệp (withhold), hoặc gửi dữ liệu không hợp lệ.</li>
+                </ul>
+              </li>
             </ul>
           `
         },
@@ -28,24 +61,21 @@ window.CODEX_DATA = {
           heading: "An toàn (Safety), Tính sống (Liveness) và kiến trúc 4 tầng",
           html: `
             <ul>
-              <li><strong>Safety (An toàn):</strong> Các nút trung thực không bao giờ chốt (finalize) hai lịch sử xung đột nhau. Với hệ thống chốt xác suất như Bitcoin, Safety được phát biểu bằng cận trên của xác suất xảy ra đảo ngược sâu (deep reorganization).</li>
-              <li><strong>Liveness (Tính sống):</strong> Sổ cái tiếp tục tiến lên, tạo block mới và xử lý giao dịch. Lưu ý: để một giao dịch cụ thể của bạn chắc chắn được đưa vào block còn đòi hỏi giả định công bằng (fairness) và chống kiểm duyệt (censorship resistance).</li>
-              <li><strong>Phân biệt Validation và Consensus:</strong> Validation kiểm tra đề xuất có hợp lệ không (định dạng, chữ ký, đủ tiền). Consensus chọn một lịch sử duy nhất khi có nhiều đề xuất hợp lệ cạnh tranh cùng trỏ về một block cha.</li>
+              <li><strong>Safety (An toàn):</strong> Các replica trung thực không bao giờ chốt (finalize) hai lịch sử xung đột nhau. Với giao thức chốt xác suất (probabilistic settlement) như Bitcoin, Safety được phát biểu bằng cận trên của xác suất xảy ra tái tổ chức sâu (deep reorganization).</li>
+              <li><strong>Liveness (Tính sống):</strong> Sổ cái tiếp tục tiến triển (tạo block mới, xử lý giao dịch) dưới các giả định mạng và lỗi đã nêu. Lưu ý: việc <em>đưa một giao dịch cụ thể vào block</em> còn đòi hỏi thêm giả định về công bằng (fairness) hoặc chống kiểm duyệt (censorship resistance).</li>
+              <li><strong>Phân biệt Validation và Consensus:</strong> <em>Validity checks</em> xác định đề xuất (proposal) nào chấp nhận được (cấu trúc, tính hợp lệ giao dịch, bằng chứng quyền đề xuất). <em>Consensus</em> chọn lịch sử nào khi có nhiều đề xuất hợp lệ cạnh tranh cùng trỏ về một block cha (dùng voting rules hoặc fork-choice rule) và xác định thời điểm ổn định qua finality rules.</li>
             </ul>
             <div class="table-wrap">
               <table class="data-table">
-                <caption>Kiến trúc 4 tầng của một hệ thống Blockchain</caption>
+                <caption>Kiến trúc 4 tầng (Layered View) của Blockchain</caption>
                 <thead>
-                  <tr>
-                    <th scope="col">Tầng</th>
-                    <th scope="col">Nhiệm vụ chính</th>
-                  </tr>
+                  <tr><th scope="col">Tầng</th><th scope="col">Nhiệm vụ chính</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">4. Applications</th><td>Ứng dụng người dùng cuối (ví, sàn giao dịch, hợp đồng thông minh).</td></tr>
+                  <tr><th scope="row">4. Applications</th><td>Sử dụng trạng thái và giao diện giao dịch (ví, DeFi, dApp).</td></tr>
                   <tr><th scope="row">3. Execution</th><td>Kiểm tra hợp lệ và áp dụng giao dịch vào trạng thái nhân bản.</td></tr>
-                  <tr><th scope="row">2. Consensus</th><td>Chọn lịch sử có thứ tự và đảm bảo quy tắc chốt sổ.</td></tr>
-                  <tr><th scope="row">1. Network</th><td>Lan truyền giao dịch, block và phiếu bầu giữa các nút.</td></tr>
+                  <tr><th scope="row">2. Consensus</th><td>Chọn lịch sử có thứ tự và xác định đảm bảo chốt sổ.</td></tr>
+                  <tr><th scope="row">1. Network</th><td>Lan truyền giao dịch, block và phiếu bầu.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -54,20 +84,31 @@ window.CODEX_DATA = {
         {
           heading: "Bốn công cụ mật mã nền tảng",
           html: `
-            <h3>1. Hàm băm (Hash function) và chuỗi liên kết băm</h3>
-            <p>Hàm băm giống chiếc máy xay vân tay số: đầu vào dài bao nhiêu cũng cho ra một chuỗi cố định. Nó cần <strong>kháng va chạm</strong> (khó tìm hai đầu vào khác nhau cùng mã băm) và <strong>kháng tiền ảnh</strong> (khó đoán ngược đầu vào từ mã băm). Mỗi block header chứa hash của block liền trước nên sửa một block cũ sẽ làm gãy toàn bộ liên kết phía sau.</p>
-            <div class="callout-warn"><strong>Giới hạn quan trọng:</strong> Liên kết băm chỉ phát hiện sửa đổi khi đối chiếu với một <em>chain head</em> (đầu chuỗi) đã được tin cậy. Bản thân nó không ngăn kẻ tấn công viết lại cả lịch sử lẫn chain head giả mới.</div>
-            <h3>2. Cam kết băm có muối (Salted hash commitment)</h3>
-            <p>Giống bỏ lá phiếu vào phong bì niêm phong: chọn muối ngẫu nhiên <code>r</code> (entropy cao), công bố <code>c = H(encode(r, m))</code>. Lúc mở bài, tiết lộ <code>(r, m)</code> để mọi người kiểm tra. Nó có hai tính chất: <strong>Binding</strong> (không mở được hai thông điệp khác nhau) và <strong>Hiding</strong> (che giấu nội dung nhờ <code>r</code> đủ ngẫu nhiên và mã hóa không mơ hồ).</p>
-            <h3>3. Cây Merkle (Merkle tree) và bằng chứng bao hàm</h3>
-            <p>Băm từng giao dịch thành lá rồi ghép từng cặp băm dần lên gốc (<code>Merkle root</code>), có tách biệt miền (domain separation) giữa lá và nút trong. Để chứng minh một giao dịch nằm trong block có <code>N</code> giao dịch, bạn chỉ cần cung cấp vài mã băm anh em dọc đường lên gốc: kích thước chỉ <code>O(log N)</code>. Trong Bitcoin, block header chứa cả <code>previous header hash</code> lẫn <code>Merkle root</code>.</p>
-            <div class="callout-warn"><strong>Lưu ý sống còn:</strong> Merkle proof chỉ chứng minh tính bao hàm (inclusion) so với một root đã xác thực. Nó không chứng minh giao dịch đó hợp lệ hay block đó đã chốt (finalized).</div>
-            <h3>4. Chữ ký số (Digital signature)</h3>
-            <p>Mỗi người có khóa công khai <code>pk</code> (để kiểm tra) và khóa bí mật <code>sk</code> (để ký). Chuẩn bảo mật là <strong>EUF-CMA</strong> (không thể giả mạo chữ ký cho thông điệp mới dù xem nhiều chữ ký mẫu). Khi triển khai phải định rõ domain/round, sinh nonce cẩn trọng và nhớ: <strong>Authentication (xác thực khóa) khác Authorization (có quyền theo quy tắc giao thức)</strong>.</p>
+            <h3>1. Hàm băm mật mã (Hash Function) và chuỗi liên kết băm</h3>
+            <p>Ánh xạ đầu vào độ dài tùy ý sang đầu ra độ dài cố định (giống máy xay vân tay số). Hai tính chất cốt lõi: <strong>kháng va chạm (collision resistance)</strong> (không khả thi khi tìm hai đầu vào phân biệt cùng hash) và <strong>kháng tiền ảnh (preimage resistance)</strong> (cho trước hash, không khả thi tìm đầu vào gốc).</p>
+            <p>Mỗi block header chứa hash của block header liền trước (<em>hash-linked history</em>), nên sửa một block cũ làm sai lệch liên kết ở mọi block con cháu.</p>
+            <div class="callout-warn"><strong>Giới hạn quan trọng:</strong> Liên kết băm chỉ phát hiện thay đổi khi đối chiếu với <em>chain head</em> đã được xác thực hoặc tin cậy. Bản thân nó không ngăn kẻ tấn công thay thế toàn bộ lịch sử và cả chain head giả mới.</div>
+            <h3>2. Cam kết bằng băm có muối (Salted Hash Commitment)</h3>
+            <p>Giống bỏ lá phiếu vào phong bì niêm phong: <strong>Commit</strong> chọn salt ngẫu nhiên <code>r</code> entropy cao, công bố <code>c = H(encode(r, m))</code>. <strong>Open</strong> tiết lộ <code>(r, m)</code> để bên kiểm tra tính lại <code>c</code>.</p>
+            <ul>
+              <li><strong>Binding (ràng buộc):</strong> Dựa trên tính kháng va chạm (khó mở cùng <code>c</code> ra hai thông điệp khác nhau).</li>
+              <li><strong>Hiding (che giấu):</strong> Cần <code>r</code> có entropy đủ cao, giả định phù hợp về <code>H</code>, và mã hóa <code>encode(r, m)</code> không mơ hồ (unambiguous).</li>
+            </ul>
+            <h3>3. Cây Merkle (Merkle Tree) và bằng chứng bao hàm</h3>
+            <p>Băm từng phần tử thành lá (leaf), rồi băm từng cặp nút con lên tới gốc (root). Thực tế cần <strong>mã hóa phân biệt (domain separation)</strong> giữa lá và nút trong để tránh nhập nhằng cấu trúc.</p>
+            <p><strong>Merkle Inclusion Proof:</strong> Gồm phần tử, vị trí của nó và các sibling hashes dọc đường lên root. Với cây nhị phân cân bằng có <code>N</code> lá, kích thước proof là <code>O(log N)</code>. Trong Bitcoin, block header chứa cả <code>previous header hash</code> (liên kết giữa các block) và <code>Merkle root</code> (cam kết các giao dịch trong block).</p>
+            <div class="callout-warn"><strong>Lưu ý sống còn:</strong> Merkle proof chỉ chứng minh tính bao hàm (inclusion) so với một root đã xác thực; nó không chứng minh giao dịch hợp lệ hay block đã chốt (finalized).</div>
+            <h3>4. Chữ ký số (Digital Signatures)</h3>
+            <p>Cặp khóa <code>(pk, sk)</code>; ký <code>σ ← Sign(sk, m)</code>; kiểm tra <code>Verify(pk, m, σ)</code>. Mục tiêu bảo mật chuẩn là <strong>EUF-CMA</strong> (Existential Unforgeability under Chosen-Message Attack). Ứng dụng cho giao dịch, đồng thuận (proposal/vote), chứng thực và quản trị.</p>
+            <ul>
+              <li>Định nghĩa rõ định dạng thông điệp ký: protocol domain, round, các định danh liên quan (tách biệt miền domain separation khi tái sử dụng khóa).</li>
+              <li>Cẩn trọng khi sinh nonce (với lược đồ cần nonce) và bảo vệ khóa bí mật tuyệt đối.</li>
+              <li><strong>Authentication ≠ Authorization:</strong> Chữ ký hợp lệ chỉ xác thực một khóa; quyền thực thi phụ thuộc vào việc khóa đó có được đăng ký đúng vai trò (role) theo quy tắc giao thức hay không.</li>
+            </ul>
           `
         },
         {
-          heading: "So sánh hai trường phái đồng thuận và động lực kinh tế",
+          heading: "Hai hướng tiếp cận đồng thuận và cơ chế khuyến khích",
           html: `
             <div class="table-wrap">
               <table class="data-table">
@@ -80,14 +121,16 @@ window.CODEX_DATA = {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Chọn lịch sử</th><td>Bỏ phiếu có chữ ký theo vòng và quorum.</td><td>Chọn nhánh hợp lệ có tổng công việc tích lũy lớn nhất.</td></tr>
-                  <tr><th scope="row">Ngưỡng tiêu biểu</th><td><code>n = 3f + 1</code> nút, quorum <code>2f + 1</code> phiếu.</td><td>Xác suất tìm block tỷ lệ thị phần hash rate.</td></tr>
-                  <tr><th scope="row">Tính chốt (Finality)</th><td>Tất định (deterministic) trong mô hình lỗi.</td><td>Xác suất (probabilistic) theo độ sâu <code>k</code> (Lecture 1: <code>k - 1</code> block nối sau).</td></tr>
-                  <tr><th scope="row">Khi phân vùng mạng</th><td>Giữ Safety, tạm dừng Liveness.</td><td>Có nhánh tạm và reorg; common-prefix đúng với xác suất cao.</td></tr>
+                  <tr><th scope="row">Cơ chế chọn lịch sử</th><td>Trao đổi phiếu bầu có chữ ký theo round/view và quy tắc quorum.</td><td>Thợ đào giải PoW; chọn nhánh hợp lệ có tổng công việc tích lũy lớn nhất.</td></tr>
+                  <tr><th scope="row">Ngưỡng tiêu biểu</th><td><code>n = 3f + 1</code> replica, quorum <code>2f + 1</code> phiếu (chịu tối đa <code>f</code> lỗi Byzantine).</td><td>Xác suất tìm block xấp xỉ tỷ lệ thị phần hash rate.</td></tr>
+                  <tr><th scope="row">Tính chốt (Finality)</th><td>Tất định (Deterministic) trong mô hình lỗi đã định.</td><td>Xác suất (Probabilistic) theo độ sâu xác nhận <code>k</code> (Lecture 1: <code>k - 1</code> block theo sau).</td></tr>
+                  <tr><th scope="row">Khi phân vùng mạng</th><td>Giữ Safety, nhưng dừng tiến triển (Liveness tạm ngưng).</td><td>Dễ xuất hiện nhánh tạm và reorganization; common-prefix và chain-growth đúng với xác suất cao.</td></tr>
+                  <tr><th scope="row">Chi phí / Lưu ý</th><td>Chi phí truyền thông phụ thuộc giao thức và topology.</td><td>Dễ bị ảnh hưởng bởi độ trễ mạng và hash rate đối nghịch.</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>Động lực kinh tế:</strong> Phần thưởng block, phí giao dịch và phạt cắt cọc (slashing) trong PoS giúp vận hành mạng và tăng chi phí tấn công. Nhưng kinh tế chỉ mang tính bổ trợ, không bao giờ thay thế được chứng minh an toàn mật mã và đồng thuận. Các ứng dụng xuyên chuỗi (cross-chain) cần nêu rõ giả định finality trên từng chuỗi.</p>
+            <p>Ngoài hai hướng này còn có giao thức lai (hybrid) và Proof-of-Stake (PoS). Cả hai đều không tự đảm bảo mọi giao dịch hợp lệ sẽ được đưa vào block nếu thiếu điều kiện chống kiểm duyệt. <strong>Độ sâu xác nhận k</strong> giảm rủi ro đảo ngược nhưng không bao giờ bằng 0 trong PoW.</p>
+            <p><strong>Cơ chế khuyến khích kinh tế:</strong> Phần thưởng block, phí giao dịch và slashing trong PoS hỗ trợ vận hành và tăng chi phí tấn công, nhưng <strong>kinh tế chỉ bổ trợ, không thay thế lập luận an toàn mật mã và đồng thuận</strong>. Ứng dụng xuyên chuỗi (cross-chain) đòi hỏi giả định rõ về thông điệp và finality trên từng chuỗi tham gia.</p>
           `
         }
       ],
@@ -103,7 +146,7 @@ window.CODEX_DATA = {
             "Validation kiểm tra đề xuất có hợp lệ không; Consensus chọn một lịch sử duy nhất khi có nhiều đề xuất hợp lệ cạnh tranh.",
             "Validation chỉ chạy ở tầng mạng; Consensus chỉ kiểm tra chữ ký giao dịch.",
             "Validation luôn dùng cây Merkle; Consensus luôn dùng Proof-of-Work.",
-            "Hai khái niệm này hoàn toàn đồng nghĩa trong hệ thống sổ cái phân tán."
+            "Hai khái niệm hoàn toàn đồng nghĩa."
           ],
           correct: 0,
           explain: "Validation xác định đề xuất nào chấp nhận được (cấu trúc, chữ ký, đủ tiền), còn Consensus giải quyết xung đột khi có nhiều đề xuất hợp lệ cùng trỏ về một block cha."
@@ -117,51 +160,51 @@ window.CODEX_DATA = {
             "Toàn bộ lịch sử blockchain trước đó chưa từng bị thay thế."
           ],
           correct: 2,
-          explain: "Merkle proof chỉ chứng minh tính bao hàm (inclusion) so với một root đã xác thực. Nó không tự chứng minh tính hợp lệ của giao dịch hay tính chốt của block."
+          explain: "Merkle proof chỉ chứng minh tính bao hàm (inclusion) so với một root đã xác thực. Nó không tự chứng minh tính hợp lệ hay finality."
         },
         {
-          q: "Vì sao liên kết băm (hash-linked history) một mình không ngăn được việc kẻ xấu thay thế toàn bộ lịch sử?",
+          q: "Vì sao liên kết băm một mình không ngăn được việc kẻ xấu thay thế toàn bộ lịch sử?",
           options: [
             "Vì hàm băm không có tính kháng va chạm.",
-            "Vì kẻ tấn công có thể sửa một block cũ rồi tính lại toàn bộ hash các block sau và thay luôn cả chain head nếu bên kiểm tra không có chain head tin cậy.",
-            "Vì block header của Bitcoin không lưu mã băm block trước.",
+            "Vì kẻ tấn công có thể sửa một block cũ rồi tính lại hash các block sau và thay cả chain head nếu bên kiểm tra không có chain head tin cậy.",
+            "Vì block header Bitcoin không lưu mã băm block trước.",
             "Vì cây Merkle chỉ hoạt động với số lượng lá chẵn."
           ],
           correct: 1,
-          explain: "Hash link chỉ phát hiện thay đổi khi đối chiếu với một chain head đã được xác thực hoặc tin cậy. Nếu thiếu điểm neo tin cậy đó, toàn bộ chuỗi giả trông vẫn khớp nhau."
+          explain: "Hash link chỉ phát hiện thay đổi khi đối chiếu với một chain head đã được xác thực hoặc tin cậy."
         },
         {
           q: "Trong cam kết băm có muối c = H(encode(r, m)), tính che giấu (Hiding) yêu cầu điều kiện nào?",
           options: [
             "Chỉ cần giữ bí mật thuật toán băm H.",
             "Không cần salt r nếu thông điệp m ngắn.",
-            "Salt r phải có entropy đủ cao và cách mã hóa encode(r, m) phải không mơ hồ.",
+            "Salt r phải có entropy đủ cao và cách mã hóa encode(r, m) không mơ hồ.",
             "Chỉ cần công bố thêm chữ ký số kèm theo."
           ],
           correct: 2,
-          explain: "Nếu r thiếu ngẫu nhiên hoặc m chỉ có vài lựa chọn, kẻ xấu có thể thử băm mọi giá trị để đoán ra m. Mã hóa không mơ hồ giúp tránh nhập nhằng khi mở cam kết."
+          explain: "Nếu r thiếu ngẫu nhiên, kẻ xấu có thể đoán thử. Mã hóa không mơ hồ giúp tránh nhập nhằng khi mở cam kết."
         },
         {
-          q: "Nguyên tắc Authentication khác Authorization trong chữ ký số có nghĩa là gì?",
+          q: "Nguyên tắc Authentication khác Authorization trong chữ ký số nghĩa là gì?",
           options: [
             "Chữ ký hợp lệ chỉ xác thực một khóa đã ký; quyền thực thi còn tùy khóa đó có đúng vai trò theo quy tắc giao thức hay không.",
-            "Chữ ký số chỉ dùng để mã hóa nội dung chứ không xác thực danh tính.",
-            "Khóa công khai luôn có quyền ký giao dịch thay cho khóa bí mật.",
-            "Authorization chỉ cần thiết khi không dùng hàm băm."
+            "Chữ ký số chỉ dùng để mã hóa nội dung.",
+            "Khóa công khai luôn có quyền ký giao dịch thay khóa bí mật.",
+            "Authorization chỉ cần khi không dùng hàm băm."
           ],
           correct: 0,
-          explain: "Một khóa hợp lệ của người lạ vẫn tạo ra chữ ký EUF-CMA hợp lệ, nhưng giao thức phải kiểm tra khóa đó có quyền (role/policy) thực hiện hành động hay không."
+          explain: "Một khóa hợp lệ của người lạ vẫn tạo chữ ký EUF-CMA hợp lệ, nhưng giao thức phải kiểm tra vai trò và quyền hạn."
         },
         {
           q: "Khi xảy ra phân vùng mạng (network partition), Voting-based BFT thường phản ứng thế nào?",
           options: [
-            "Tự động giảm quorum xuống còn f phiếu để tiếp tục chạy.",
-            "Chốt cả hai nhánh lịch sử song song rồi gộp lại sau.",
-            "Giữ được Safety (không chốt hai lịch sử xung đột) nhưng tạm dừng tiến triển (Liveness).",
-            "Chuyển sang mô hình chốt xác suất không cần phiếu bầu."
+            "Tự động giảm quorum xuống f phiếu.",
+            "Chốt cả hai nhánh xung đột rồi gộp sau.",
+            "Giữ Safety nhưng tạm dừng Liveness.",
+            "Chuyển sang chốt xác suất không cần bỏ phiếu."
           ],
           correct: 2,
-          explain: "Các giao thức BFT ưu tiên Safety khi mạng bị chia cắt: nhánh không gom đủ 2f + 1 phiếu sẽ ngừng tiến triển thay vì chốt nhánh xung đột."
+          explain: "BFT ưu tiên Safety khi mạng chia cắt: nhánh không gom đủ 2f + 1 phiếu sẽ dừng tiến triển."
         }
       ]
     },
@@ -171,81 +214,92 @@ window.CODEX_DATA = {
       navTitle: "Mạng P2P & PoW",
       navSub: "Lecture 2",
       title: "Mạng P2P, lan truyền tin và đồng thuận kiểu Bitcoin",
-      summary: "Xem cách một block đi vòng quanh thế giới qua cơ chế notice, request, data, cách phòng thủ Eclipse và Sybil, cùng cách chọn chu kỳ block và độ sâu xác nhận.",
+      summary: "Hiểu cơ chế notice, request, data, compact blocks, cách phòng thủ Eclipse, Sybil, Flooding, Mempool Spam và 3 thuộc tính đồng thuận Nakamoto.",
       source: "Lecture2.md (30 slides, FIT HCMUS)",
       analogyTitle: "Ẩn dụ: Trò chơi truyền tin qua tai",
-      analogyText: "Nếu 10.000 người cùng đọc nguyên tờ báo 50 trang cho hàng xóm mỗi khi có tin mới, mạng sẽ nghẽn cứng vì bản trùng. Thay vào đó, người ta chỉ nhắn nhanh mã tin ngắn (notice). Ai chưa có mới xin bản đầy đủ (request). Nhưng nếu tin đi quá chậm so với tốc độ ra tin mới, hai đầu thế giới sẽ cùng viết hai trang tiếp theo khác nhau và sinh ra cuộc đua block.",
+      analogyText: "Nếu 10.000 người cùng đọc nguyên tờ báo 50 trang cho hàng xóm mỗi khi có tin mới, đường dây nghẽn cứng vì quá nhiều bản trùng. Thay vào đó, người ta chỉ nhắn nhanh mã tin ngắn (notice). Ai chưa có mới xin bản đầy đủ (request). Nhưng nếu tin đi quá chậm so với tốc độ ra tin mới, hai đầu thế giới sẽ cùng viết hai trang tiếp theo khác nhau và sinh ra cuộc đua block.",
       sections: [
         {
-          heading: "Quy trình lan truyền và 5 cơ chế tối ưu relay",
+          heading: "Lan truyền block trong mạng P2P Overlay",
           html: `
-            <p>Trong mạng <strong>P2P overlay</strong>, thời gian từ lúc block ra đời đến khi bên nhận tải và kiểm tra hợp lệ xong gọi là <strong>Time-to-reach (TTR)</strong>. Ta luôn phải đo median, <code>t90</code> và độ trễ đuôi (tail delay), vì riêng ví dụ <code>S -> A (80 ms) -> B (90 ms) -> D (70 ms)</code> đã mất <code>240 ms</code> một chiều chưa tính RTT và validation.</p>
-            <div class="formula-strip">Notice (ID ngắn) -> Request (nếu thiếu) -> Data (đầy đủ) -> Validate -> Notice tiếp</div>
             <ul>
-              <li><strong>Deduplication:</strong> Nhớ các block ID vừa thấy để chặn notice và request lặp.</li>
-              <li><strong>Fan-out:</strong> Tăng số hàng xóm giảm số chặng (hop) nhưng tăng lưu lượng notice.</li>
-              <li><strong>Compact blocks:</strong> Tái tạo block từ các giao dịch đã có sẵn trong mempool cục bộ; thiếu giao dịch nào mới tải bổ sung (fallback fetch).</li>
-              <li><strong>Budgets và queues:</strong> Giới hạn tài nguyên mỗi peer nhưng chừa riêng năng lực cho dữ liệu block.</li>
-              <li><strong>Validation:</strong> Kiểm tra kỹ header và payload trước khi chấp nhận và phát tiếp.</li>
+              <li><strong>Peer / Overlay:</strong> Kết nối trực tiếp và đồ thị các kết nối peer đang hoạt động.</li>
+              <li><strong>Announcement:</strong> Định danh ngắn hoặc header block gửi trước khi truyền dữ liệu đầy đủ.</li>
+              <li><strong>Fan-out:</strong> Số lượng peer được chọn để gửi announcement.</li>
+              <li><strong>Time-to-reach (TTR):</strong> Thời gian từ lúc block phát sinh đến khi bên nhận tải và kiểm tra hợp lệ xong; <code>t90</code> là phân vị thứ 90.</li>
+              <li><strong>Stale rate:</strong> Tỷ lệ các block hợp lệ đã tạo nhưng không nằm trên chuỗi được chấp nhận trong khoảng thời gian đo.</li>
             </ul>
-            <p><strong>Tỷ lệ block lỗi thời (Stale rate)</strong> là tỷ lệ block hợp lệ được tạo ra nhưng không nằm trên chuỗi chính. Với mô hình Poisson, xác suất có block khác sinh ra trong độ trễ <code>d</code> là <code>1 - e^(-d/T)</code> (chỉ để minh họa cuộc đua, không phải công thức tính trực tiếp stale rate toàn mạng).</p>
+            <p><strong>Ví dụ độ trễ cộng dồn:</strong> <code>S -> A (80 ms) -> B (90 ms) -> D (70 ms) = 240 ms</code> một chiều, chưa tính RTT của request, thời gian truyền dữ liệu và thời gian validation!</p>
+            <div class="formula-strip">Notice (short ID) -> Request (pull if missing) -> Data (full block) -> Validate -> Notice tiếp tới B</div>
+            <p><strong>5 cơ chế điều khiển relay (Relay Controls):</strong></p>
+            <ul>
+              <li><strong>Deduplication:</strong> Lưu block ID đã thấy gần đây để chặn notice/request lặp.</li>
+              <li><strong>Fan-out:</strong> Tăng hàng xóm giảm số hop nhưng tăng lưu lượng notice.</li>
+              <li><strong>Compact blocks:</strong> Tái tạo block từ giao dịch đã có sẵn trong mempool cục bộ; chỉ request giao dịch còn thiếu khi tái tạo thất bại (fallback fetch).</li>
+              <li><strong>Budgets &amp; queues:</strong> Giới hạn tài nguyên mỗi peer, nhưng dành riêng năng lực cho dữ liệu block.</li>
+              <li><strong>Validation:</strong> Kiểm tra header và payload trước khi chấp nhận block hợp lệ.</li>
+            </ul>
+            <p><strong>Xác suất đua block minh họa (Poisson):</strong> <code>Pr[có block khác trong khoảng d] = 1 - e^(-d/T)</code>. (Lưu ý: đây chỉ là xác suất cuộc đua minh họa, không phải công thức tính trực tiếp stale rate toàn mạng.) Thực tế cần đo: median, <code>t90</code>, tail; tỷ lệ thành công compact block và fallback fetch; queue occupancy, drops, băng thông; stale rate trong cửa sổ tải tương đương.</p>
           `
         },
         {
-          heading: "Bốn dạng tấn công tầng mạng và cách phòng thủ",
+          heading: "Mô hình đe dọa và 4 dạng tấn công tầng mạng",
           html: `
+            <p>Kẻ tấn công có thể vận hành nhiều peer, quảng bá nhiều địa chỉ mạng, kiểm soát thời điểm gửi tin, làm cạn băng thông/bộ nhớ/CPU validation, và chi phối việc chọn peer của nạn nhân.</p>
             <div class="table-wrap">
               <table class="data-table">
-                <caption>Tóm tắt mô hình đe dọa tầng mạng và biện pháp giảm thiểu</caption>
+                <caption>Tấn công tầng mạng và biện pháp giảm thiểu</caption>
                 <thead>
                   <tr>
                     <th scope="col">Tấn công</th>
-                    <th scope="col">Cơ chế tấn công</th>
+                    <th scope="col">Cơ chế &amp; Dấu hiệu</th>
                     <th scope="col">Phòng thủ chính</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">Eclipse Attack</th>
-                    <td>Peer của kẻ tấn công chiếm đa số kết nối nạn nhân để cô lập, giấu hoặc làm trễ block.</td>
-                    <td>Đa dạng IP/ASN; giữ outbound độc lập inbound; nhiều nguồn khám phá địa chỉ; xoay vòng và đối chiếu notice.</td>
+                    <td>Các peer của kẻ tấn công chiếm phần lớn kết nối nạn nhân, gây nhận block trễ/chọn lọc và đào trên tip cũ. (Dấu hiệu: tập trung peer và độ trễ kéo dài, nhưng 1 dấu hiệu lẻ chưa đủ kết luận.)</td>
+                    <td>Giới hạn tập trung theo mạng/ASN/dải IP; duy trì <strong>outbound</strong> độc lập với <strong>inbound</strong>; nhiều nguồn khám phá địa chỉ; xoay vòng và kiểm thử peer; đối chiếu notice giữa các peer độc lập.</td>
                   </tr>
                   <tr>
                     <th scope="row">Sybil Peers</th>
-                    <td>Tạo hàng loạt khóa rẻ tiền giả làm nhiều máy để chiếm slot hàng xóm.</td>
-                    <td>Đa dạng IP/ASN, giới hạn kết nối, phạt theo hành vi. <strong>Trọng số đồng thuận không bao giờ dựa vào số kết nối mạng.</strong></td>
+                    <td>Tạo hàng loạt khóa công khai giá rẻ giả làm nhiều peer để chiếm slot hàng xóm.</td>
+                    <td>Đa dạng IP/ASN, giới hạn kết nối, chọn outbound ngẫu nhiên, phạt theo hành vi. <strong>Trọng số đồng thuận đến từ consensus, không phải số kết nối mạng.</strong></td>
                   </tr>
                   <tr>
                     <th scope="row">Flooding &amp; Queue Exhaustion</th>
                     <td>Gửi ồ ạt notice/payload để làm nghẽn băng thông hoặc hàng đợi validation.</td>
-                    <td>Giới hạn kích thước, tốc độ; tách hàng đợi block data và tx gossip; <strong>rate-limit cả control message</strong>.</td>
+                    <td>Giới hạn kích thước, request, chi phí validation và tốc độ mỗi peer; deduplicate sớm; <strong>tách hàng đợi</strong> giữa block data và tx gossip; <strong>rate-limit cả control message</strong>.</td>
                   </tr>
                   <tr>
                     <th scope="row">Mempool Spam</th>
-                    <td>Nhồi giao dịch rác hoặc chuỗi phụ thuộc chiếm RAM và CPU.</td>
-                    <td>Pipeline chặt: <code>parse -> verify sig -> policy -> insert</code>; giới hạn orphan; nhận/loại theo phí (fee-based); account-based kiểm thêm nonce.</td>
+                    <td>Nhồi giao dịch rác/phụ thuộc chiếm bộ nhớ và CPU kiểm tra.</td>
+                    <td>Pipeline: <code>received tx -> parse &amp; size -> verify signature -> policy checks -> insert</code>. Giới hạn mempool, chuỗi orphan; fee-based admission &amp; eviction; account-based kiểm thêm <strong>nonce</strong> và quy tắc thay thế.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>Ví dụ phân bổ băng thông (Busy Uplink 1.5 MB/s):</strong> Đặt token bucket mỗi peer tối đa 15% (<code>0.225 MB/s</code>) và trần tổng <code>1.5 MB/s</code>. Khi nghẽn mạng, thà bỏ bớt giao dịch gossip dư thừa trước khi làm đói dữ liệu block.</p>
+            <p><strong>Ví dụ phân bổ băng thông (Busy Uplink):</strong> Uplink = <code>1.5 MB/s</code>. Token bucket mỗi peer tối đa 15% = <code>0.225 MB/s</code>, trần tổng <code>1.5 MB/s</code>. Ưu tiên notice block đã xác thực (có rate-limit riêng); khi nghẽn, bỏ bớt transaction gossip dư thừa trước khi làm đói dữ liệu block được yêu cầu.</p>
+            <p><strong>Giám sát vận hành:</strong> Phân biệt peer chậm do topology trước khi phạt; khi nghi ngờ phân vùng/eclipse, tạm dừng chốt giao dịch giá trị cao hoặc tăng số xác nhận yêu cầu.</p>
           `
         },
         {
-          heading: "Ba thuộc tính Nakamoto và quy trình chọn tham số",
+          heading: "Ba thuộc tính Nakamoto, đánh đổi tham số và quy trình chọn",
           html: `
+            <p>Trong giao thức Nakamoto longest-chain (giả định sức mạnh đối nghịch bị chặn và độ trễ nằm trong vùng an toàn): <em>lưu ý các phân vị đo được (<code>t90, t99</code>) chỉ mô tả thực nghiệm, không tạo thành cận trên trường hợp xấu nhất (worst-case delivery bound).</em></p>
             <ul>
-              <li><strong>Common Prefix:</strong> Sau khi bỏ đủ số block gần ngọn, phần thân chuỗi của các nút trung thực trùng khớp nhau với xác suất cao.</li>
-              <li><strong>Chain Growth:</strong> Chuỗi trung thực luôn mở rộng với tốc độ tối thiểu trong các khoảng thời gian đủ dài.</li>
-              <li><strong>Chain Quality:</strong> Luôn có cận dưới về tỷ trọng đóng góp của nút trung thực. Lưu ý: lan truyền không đều gây thiên lệch (propagation bias), làm thợ đào kết nối tốt có lợi thế hơn và giảm chain quality.</li>
+              <li><strong>Common Prefix:</strong> Bỏ đủ số block gần nhất thì chuỗi của các nút trung thực trùng khớp với xác suất cao.</li>
+              <li><strong>Chain Growth:</strong> Chuỗi trung thực mở rộng với tốc độ tối thiểu trong khoảng thời gian đủ dài.</li>
+              <li><strong>Chain Quality:</strong> Cận dưới tỷ trọng đóng góp của các nút trung thực trong các đoạn chuỗi đủ dài. (Lan truyền không đều gây <em>propagation bias</em>: thợ đào kết nối tốt sống sót block cao hơn, làm giảm chain quality.)</li>
             </ul>
-            <div class="callout-warn"><strong>Hai lưu ý dễ sai khi đi thi:</strong> (1) Các phân vị đo thực tế như <code>t90, t99</code> không phải cận trên trường hợp xấu nhất (worst-case delivery bound). (2) Không được chọn độ sâu xác nhận <code>k</code> chỉ dựa vào TTR và stale rate: bắt buộc xét thêm tỷ trọng sức mạnh đối nghịch và chiến lược tấn công. (Quy ước <code>k</code> ở Lecture 2 là có thêm <code>k</code> block theo sau, khác quy ước <code>k - 1</code> ở Lecture 1.)</div>
+            <p><strong>Đánh đổi tham số:</strong> Tăng <code>T/d</code> giảm cạnh tranh nhưng chờ block lâu hơn. Tăng kích thước block tăng tx/block nhưng kéo dài truyền, lắp compact block và validate. <strong>Độ sâu xác nhận k</strong> (quy ước Lecture 2: có thêm <code>k</code> block tiếp theo nối sau, khác quy ước <code>k - 1</code> ở Lecture 1) không thể chọn chỉ từ TTR và stale rate: bắt buộc xét thêm tỷ trọng sức mạnh đối nghịch và chiến lược tấn công.</p>
             <ol>
-              <li>Đo <code>t50, t90</code> và tail delay cho kích thước block thực tế.</li>
-              <li>Cố định giả định đe dọa (tỷ lệ đối nghịch, chế độ trễ, rủi ro reorg chấp nhận).</li>
-              <li>Tinh chỉnh relay và chọn peer; đo lại dưới tải cao và khi gặp sự cố.</li>
-              <li>Đánh giá chu kỳ <code>T</code> và kích thước block theo stale rate và tài nguyên nút.</li>
-              <li>Chọn độ sâu xác nhận <code>k</code> theo mô hình bảo mật rồi tiếp tục giám sát.</li>
+              <li>Đo <code>t50, t90</code> và tail delay cho block kích thước thực tế.</li>
+              <li>Cố định giả định đe dọa: tỷ lệ sức mạnh đối nghịch, chế độ trễ mạng, rủi ro reorg chấp nhận được.</li>
+              <li>Tinh chỉnh relay và chọn peer; đo lại dưới tải cao và sự cố.</li>
+              <li>Đánh giá chu kỳ <code>T</code> và kích thước block theo stale rate và năng lực nút.</li>
+              <li>Chọn độ sâu xác nhận <code>k</code> dựa trên mô hình bảo mật rồi tiếp tục giám sát mạng.</li>
             </ol>
           `
         }
@@ -253,723 +307,624 @@ window.CODEX_DATA = {
       lab: {
         id: "lab-race-sim",
         title: "Thực hành: Bộ mô phỏng đua block (Poisson)",
-        desc: "Kéo thanh độ trễ lan truyền d và chu kỳ block T để xem xác suất sinh block cạnh tranh 1 - e^(-d/T) và mức thiên lệch mạng."
+        desc: "Kéo độ trễ lan truyền d và chu kỳ block T để xem xác suất đua 1 - e^(-d/T) và mức thiên lệch mạng."
       },
       quiz: [
         {
-          q: "Lợi ích và chi phí chính của cơ chế Notice -> Request -> Data so với việc gửi thẳng cả block?",
+          q: "Lợi ích và chi phí chính của cơ chế Notice -> Request -> Data?",
           options: [
-            "Giảm trùng lặp dữ liệu block nặng, nhưng tốn thêm một vòng RTT cho bước request.",
-            "Loại bỏ hoàn toàn độ trễ lan truyền trong mạng P2P.",
-            "Ngăn chặn tuyệt đối tấn công Eclipse mà không cần đa dạng IP.",
-            "Giúp block tự động được chốt mà không cần đồng thuận."
+            "Giảm trùng lặp dữ liệu nặng, nhưng tốn thêm một vòng RTT cho bước request.",
+            "Loại bỏ hoàn toàn độ trễ lan truyền.",
+            "Ngăn tuyệt đối tấn công Eclipse mà không cần đa dạng IP.",
+            "Tự chốt block mà không cần đồng thuận."
           ],
           correct: 0,
-          explain: "Gửi thông báo ID ngắn giúp tránh đẩy đi đẩy lại payload block nặng cho các nút đã có, đổi lại nút chưa có tốn thêm một vòng RTT để yêu cầu dữ liệu."
+          explain: "Notice ID ngắn tránh truyền lặp block nặng; đổi lại nút chưa có tốn thêm một vòng RTT gửi request."
         },
         {
           q: "Compact blocks hoạt động dựa trên giả định nào?",
           options: [
-            "Các block được nén bằng thuật toán mã hóa đối xứng.",
+            "Block được mã hóa đối xứng.",
             "Phần lớn giao dịch trong block mới đã nằm sẵn trong mempool cục bộ của bên nhận.",
-            "Người nhận có thể bỏ qua hoàn toàn bước kiểm tra chữ ký giao dịch.",
-            "Mạng không bao giờ xảy ra gói tin bị rớt."
+            "Bên nhận bỏ qua kiểm tra chữ ký.",
+            "Mạng không bao giờ rớt gói."
           ],
           correct: 1,
-          explain: "Compact blocks chỉ gửi định danh ngắn để bên nhận tự lắp ghép từ mempool có sẵn; chỉ khi thiếu giao dịch nào mới gọi fallback fetch."
+          explain: "Bên nhận tự lắp block từ mempool có sẵn; chỉ giao dịch thiếu mới dùng fallback fetch."
         },
         {
-          q: "Khi phòng thủ tấn công Flooding trên đường truyền bận, điều nào sau đây bắt buộc phải làm?",
+          q: "Phòng thủ Flooding trên đường truyền bận (ví dụ uplink 1.5 MB/s) cần lưu ý gì?",
           options: [
-            "Tắt hoàn toàn kiểm tra chữ ký để giảm CPU.",
-            "Chỉ rate-limit giao dịch thường, để control message không giới hạn.",
-            "Tách hàng đợi giữa block data và tx gossip, đồng thời rate-limit cả control message.",
-            "Chấp nhận càng nhiều kết nối inbound từ cùng một dải IP càng tốt."
+            "Tắt kiểm tra chữ ký để giảm CPU.",
+            "Để control message không bị giới hạn tốc độ.",
+            "Tách hàng đợi block data với tx gossip, đồng thời rate-limit cả control message.",
+            "Chấp nhận càng nhiều inbound từ 1 dải IP càng tốt."
           ],
           correct: 2,
-          explain: "Tách hàng đợi giúp giao dịch rác không chèn ép dữ liệu block, và vẫn phải rate-limit cả control message để kẻ xấu không làm nghẽn lớp ưu tiên cao."
+          explain: "Tách hàng đợi tránh tx rác chèn ép block data, và vẫn phải rate-limit control message tránh bị flood lớp ưu tiên cao."
         },
         {
-          q: "Vì sao giao thức đồng thuận không bao giờ được tính trọng số theo số kết nối mạng (số peer)?",
+          q: "Vì sao trọng số đồng thuận không bao giờ được dựa vào số kết nối mạng?",
           options: [
-            "Vì kết nối mạng quá chậm để đếm.",
-            "Vì một kẻ tấn công Sybil có thể tạo hàng loạt khóa và địa chỉ ảo giá rẻ để chiếm đa số kết nối.",
-            "Vì mỗi máy tính chỉ mở được tối đa 2 kết nối TCP.",
-            "Vì Eclipse attack chỉ ảnh hưởng đến nút khai thác nhỏ."
+            "Vì mạng TCP chậm.",
+            "Vì kẻ tấn công Sybil tạo hàng loạt khóa ảo giá rẻ để chiếm nhiều slot peer.",
+            "Vì mỗi máy chỉ mở được 2 kết nối.",
+            "Vì Eclipse chỉ ảnh hưởng máy nhỏ."
           ],
           correct: 1,
-          explain: "Trong tấn công Sybil, việc tạo nhiều danh tính peer hầu như miễn phí. Trọng số đồng thuận phải neo vào tài nguyên khan hiếm của consensus (như hash power hoặc stake)."
+          explain: "Tạo danh tính peer gần như miễn phí; trọng số phải dựa trên cơ chế đồng thuận (PoW/PoS)."
         },
         {
-          q: "Độ trễ lan truyền d = 3 giây, chu kỳ block T = 10 giây. Theo mô hình Poisson, xác suất có block khác sinh ra trong khoảng d xấp xỉ bao nhiêu?",
-          options: [
-            "Khoảng 3% (0.03).",
-            "Khoảng 26% (1 - e^-0.3).",
-            "Khoảng 74% (e^-0.3).",
-            "Chính xác 100%."
-          ],
+          q: "Với d = 3 giây, T = 10 giây, xác suất có block khác trong khoảng d theo Poisson xấp xỉ?",
+          options: ["3%", "25.9% (1 - e^-0.3)", "74.1%", "100%"],
           correct: 1,
-          explain: "Áp dụng công thức 1 - e^(-d/T) = 1 - e^(-0.3) ≈ 1 - 0.7408 ≈ 0.259 (khoảng 25.9%)."
+          explain: "1 - e^(-3/10) = 1 - e^(-0.3) ≈ 0.259 (25.9%)."
         },
         {
-          q: "Có thể chọn độ sâu xác nhận k chỉ dựa trên số đo TTR và stale rate thực nghiệm hay không?",
+          q: "Có thể chọn độ sâu xác nhận k chỉ từ TTR và stale rate không?",
           options: [
-            "Có, vì t99 chính là cận trên trường hợp xấu nhất trong mọi tình huống.",
-            "Có, chỉ cần nhân đôi stale rate là ra k.",
+            "Có, vì t99 là cận trên worst-case.",
+            "Có, chỉ cần nhân đôi stale rate.",
             "Không, bắt buộc xét thêm tỷ trọng sức mạnh đối nghịch và chiến lược tấn công.",
-            "Không cần chọn k vì mạng Nakamoto có finality tất định."
+            "Không cần k vì PoW chốt tất định."
           ],
           correct: 2,
-          explain: "Các phân vị đo thực nghiệm (t90, t99) không tạo thành worst-case delivery bound. Việc chọn k phải dựa trên mô hình bảo mật đối nghịch."
+          explain: "Phân vị thực nghiệm không phải worst-case delivery bound; k phải chọn từ mô hình bảo mật đối nghịch."
         }
       ]
     },
     {
-      id: "lecture-3",
-      shortLabel: "L3",
-      navTitle: "BFT, Casper & Gasper",
-      navSub: "Lecture 3 (I-IV)",
-      title: "Đồng thuận BFT, PoS Casper FFG, Gasper và Async BFT",
-      summary: "Từ quy tắc vàng n = 3f + 1 và q = 2f + 1 của hội đồng BFT (PBFT, Tendermint, HotStuff) đến bỏ phiếu theo cổ phần (Casper FFG, Gasper) và đồ thị DAG bất đồng bộ.",
-      source: "Lecture3-PartI đến PartIV (77 slides, FIT HCMUS)",
-      analogyTitle: "Ẩn dụ: Hội đồng bỏ phiếu và cổ đông đặt tiền cọc",
-      analogyText: "Khác với Bitcoin chạy đua xác suất, BFT là hội đồng bỏ phiếu chính thức: đủ biên lai phiếu (Quorum Certificate) là chốt sổ ngay. Trên mạng công khai có thể bị tạo nick ảo, Proof-of-Stake biến hội đồng thành đại hội cổ đông đặt tiền cọc: bỏ phiếu theo lượng stake và cắt cọc thẳng tay (slashing) nếu bắt quả tang ký gian hai đầu.",
+      id: "lecture-3-1",
+      shortLabel: "I",
+      navTitle: "Part I: Quorums & Locking",
+      navSub: "Lecture3-PartI.md",
+      title: "Lecture 3 (Part I): Quorums, Certificates và Locking",
+      summary: "Suy ra ngưỡng vàng n >= 3f + 1 và q = 2f + 1, chứng minh hai bổ đề giao quorum, hiểu phản ví dụ n = 3f và quy tắc bỏ phiếu có khóa kiểu HotStuff.",
+      source: "Lecture3-PartI.md (25 slides, FIT HCMUS)",
+      analogyTitle: "Ẩn dụ: Hội đồng biểu quyết có kẻ phản bội",
+      analogyText: "Thay vì chạy đua giải toán như Bitcoin, hệ thống BFT giống một hội đồng chính thức gồm n thành viên, trong đó tối đa f người có thể phản bội (nói hai lời). Để ra quyết định không bao giờ tự mâu thuẫn dù có kẻ phản bội, hai nhóm đủ phiếu (quorum) bắt buộc phải có ít nhất một người trung thực đứng chung ở phần giao!",
       sections: [
         {
-          heading: "Partial Synchrony và toán học của Quorum (3f + 1, 2f + 1)",
+          heading: "Mô hình hệ thống và Partial Synchrony",
           html: `
-            <p>Mô hình <strong>Partial Synchrony</strong> giả định trước mốc <strong>GST</strong> (Global Stabilization Time) mạng có thể lag tùy ý; sau GST, mọi tin nhắn giữa nút trung thực đến nơi trong giới hạn <code>Δ</code>. Growing timeouts đảm bảo sau GST timeout cuối cùng sẽ vượt <code>Δ</code>. Nhờ vậy <strong>Safety đúng cả trước GST</strong>, còn <strong>Liveness đảm bảo sau GST</strong>.</p>
-            <div class="formula-strip">Giao quorum (Safety): q >= ceil((n + f + 1) / 2)   |   Sẵn sàng (Liveness): q <= n - f   =>   n >= 3f + 1</div>
             <ul>
-              <li>Với <code>n = 3f + 1</code> và <code>q = 2f + 1</code>, mọi cặp quorum đều giao nhau ít nhất <code>f + 1</code> nút (ít nhất 1 nút trung thực). Suy ra <strong>Same-Round QC Uniqueness</strong>: không thể có hai QC xung đột trong cùng một <code>(round, phase)</code>.</li>
-              <li><strong>Phản ví dụ tính chặt (n = 3f, q = 2f):</strong> Chia thành <code>H1, H2</code> (trung thực) và <code>B</code> (Byzantine), mỗi nhóm cỡ <code>f</code>. Hai quorum <code>Q_X = H1 ∪ B</code> và <code>Q_Y = H2 ∪ B</code> giao đúng tại <code>B</code> toàn kẻ xấu. Hai QC xung đột hình thành cùng vòng mà không nút trung thực nào double-vote!</li>
-              <li><strong>Safe-Vote Predicate (khóa xuyên vòng):</strong> Bầu cho block hợp lệ <code>b</code> kèm <code>QC_j</code> nếu <code>b extends locked value</code> HOẶC <code>round(QC_j) > locked round</code>. Muốn chứng minh finality đầy đủ phải chỉ rõ khi nào cập nhật lock, QC nào được justify và chuỗi QC nào kích hoạt commit.</li>
+              <li><strong>Tập validator:</strong> <code>N = {1, 2, ..., n}</code>, tối đa <code>f</code> nút Byzantine; phiếu bầu có xác thực (authenticated votes); nút trung thực tuân thủ đúng giao thức.</li>
+              <li><strong>Tiến trình:</strong> Thực thi theo từng vòng (round/view), mỗi vòng có một proposer; ngưỡng phiếu tạo Quorum Certificate (QC) là <code>q</code>.</li>
+              <li><strong>Partial Synchrony (Đồng bộ từng phần):</strong>
+                <ul>
+                  <li>Trước <strong>GST</strong> (Global Stabilization Time): độ trễ thông điệp giữa các nút trung thực có thể tùy ý.</li>
+                  <li>Sau <strong>GST</strong>: mọi thông điệp giữa các nút trung thực đến nơi trong giới hạn <code>Δ</code>.</li>
+                  <li><em>Growing timeouts</em> (thời gian chờ tăng dần) cuối cùng sẽ vượt qua <code>Δ</code> sau GST.</li>
+                </ul>
+              </li>
+              <li><strong>Safety &amp; Liveness:</strong> Safety đúng <strong>ngay cả trước GST</strong>. Liveness chỉ đảm bảo <strong>sau GST</strong> (giả định timeout phù hợp và lịch chọn proposer công bằng về sau).</li>
             </ul>
           `
         },
         {
-          heading: "So sánh PBFT, Tendermint, Chained HotStuff và Gasper",
+          heading: "Suy ra ngưỡng n >= 3f + 1 và q = 2f + 1",
           html: `
-            <div class="table-wrap">
-              <table class="data-table">
-                <caption>Đối chiếu 4 họ giao thức đồng thuận hiện đại</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Giao thức</th>
-                    <th scope="col">Bằng chứng Commit</th>
-                    <th scope="col">Khóa / Phục hồi leader</th>
-                    <th scope="col">Lưu lượng vote</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">PBFT</th>
-                    <td>Prepare + Commit quorums (<code>2f + 1</code>)</td>
-                    <td><code>prepared-local</code>; <code>View-Change</code> bảo lưu prepared cert view cao nhất.</td>
-                    <td><code>O(n^2)</code></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Tendermint</th>
-                    <td>Precommit quorum tại một <code>(height, round)</code></td>
-                    <td>Khóa tại <strong>PoLC</strong> (<code>2f + 1</code> prevotes); mở khóa bằng PoLC vòng sau hoặc PoLC cho <code>nil</code>.</td>
-                    <td><code>O(n^2)</code></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Chained HotStuff</th>
-                    <td><strong>3-chain</strong> QC liên tiếp (<code>B3</code> kèm <code>QC(B2)</code> chốt <code>B0</code>)</td>
-                    <td>2-chain cập nhật <code>lockedQC</code>; leader gom <code>highQC</code> cao nhất từ <code>New-View</code>.</td>
-                    <td><strong><code>O(n)</code></strong></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Gasper (Ethereum)</th>
-                    <td>Liên kết checkpoint của <strong>Casper FFG</strong></td>
-                    <td><strong>LMD-GHOST</strong> chọn head theo attestation mới nhất, loại trừ nhánh ngược finalized root.</td>
-                    <td>Dùng committees &amp; aggregation</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p><strong>Pacemaker và Optimistic Responsiveness:</strong> Pacemaker giúp các nút trung thực trùng nhau đủ lâu trong một view có leader tốt sau GST. <em>Optimistic responsiveness</em> cho phép giao thức (nổi bật là HotStuff) tiến nhanh theo độ trễ mạng thực thay vì chờ hết cận trên <code>Δ</code>. Lưu ý: <strong>pipelining</strong> tăng thông lượng (throughput) nhưng không tự giảm finality latency của từng block riêng lẻ.</p>
+            <p><strong>Quorum:</strong> Tập <code>Q ⊆ N</code> thỏa <code>|Q| &gt;= q</code>. <strong>Quorum Certificate QC(b, r):</strong> tập phiếu từ ít nhất <code>q</code> validator phân biệt bầu cho block <code>b</code> trong cùng vòng <code>r</code> và cùng pha. Quy tắc cơ bản: mỗi validator trung thực ký tối đa <strong>1 block trong mỗi (round, phase)</strong>.</p>
+            <ol>
+              <li><strong>Điều kiện giao quorum (Safety):</strong> Với hai quorum bất kỳ <code>Q1, Q2</code>:
+                <div class="formula-strip">|Q1 ∩ Q2| = |Q1| + |Q2| - |Q1 ∪ Q2| &gt;= 2q - n</div>
+                Để chắc chắn có ít nhất 1 người trung thực ở phần giao: <code>2q - n &gt;= f + 1 ⟺ q &gt;= ceil((n + f + 1) / 2)</code>.
+              </li>
+              <li><strong>Điều kiện sẵn sàng (Availability / Liveness):</strong> Quorum vẫn phải hình thành ngay cả khi cả <code>f</code> nút Byzantine từ chối bỏ phiếu: <code>q &lt;= n - f</code>.</li>
+              <li><strong>Kết hợp hai cận:</strong> <code>ceil((n + f + 1) / 2) &lt;= q &lt;= n - f</code>. Khoảng này khác rỗng khi và chỉ khi <strong><code>n &gt;= 3f + 1</code></strong>. Tại biên tối thiểu <code>n = 3f + 1</code>, hai cận trùng nhau tại <strong><code>q = 2f + 1</code></strong>.</li>
+            </ol>
           `
         },
         {
-          heading: "PoS có trọng số, Casper FFG, Slashing và Weak Subjectivity",
+          heading: "Hai bổ đề nền tảng và phản ví dụ tính chặt (n = 3f)",
           html: `
-            <p>Với tổng trọng số <code>W</code>, tỷ trọng Byzantine <code>β = W_B / W</code>, và quorum ngưỡng <code>α</code>: phần giao trung thực luôn dương khi <strong><code>2α - 1 > β</code></strong> (vd: <code>α = 2/3, β &lt; 1/3</code>). Nếu hai chứng nhận dùng hai ngưỡng khác nhau <code>α1, α2</code>, điều kiện an toàn là <strong><code>α1 + α2 > 1 + β</code></strong>. Khi đổi thành viên theo <strong>epoch</strong> hoặc lấy mẫu <strong>committee</strong> nhỏ, cần thêm quy tắc tái cấu hình và cận xác suất riêng.</p>
             <ul>
-              <li><strong>Casper FFG (Checkpoint finality):</strong> Một <em>supermajority link</em> <code>s -> t</code> có ít nhất <code>2W/3</code> trọng số. Checkpoint <code>t</code> là <strong>Justified</strong> nếu có link từ <code>s</code> đã justified (không cần epoch kề). Checkpoint <code>s</code> là <strong>Finalized</strong> nếu đã justified và có link tới con trực tiếp <code>e(t) = e(s) + 1</code>.</li>
-              <li><strong>Hai điều kiện Slashing:</strong> (1) <strong>Double vote</strong> khi <code>e(t1) = e(t2)</code>. (2) <strong>Surround vote</strong> khi <code>e(s1) &lt; e(s2) &lt; e(t2) &lt; e(t1)</code>.</li>
-              <li><strong>Accountable Safety:</strong> Hai checkpoint xung đột cùng finalize kéo theo ít nhất <strong><code>W/3</code> trọng số bị slashable</strong> (vd: <code>W = 10^6</code> ETH, giá 2.000 USD/ETH thì giá trị danh nghĩa khoảng 667 triệu USD).</li>
+              <li><strong>Lemma 1 (Quorum Intersection):</strong> Với <code>n = 3f + 1, q = 2f + 1</code>, mọi cặp quorum giao nhau tại ít nhất <code>2(2f + 1) - (3f + 1) = f + 1</code> nút. Vì tối đa <code>f</code> nút Byzantine, ít nhất <strong>1 nút trong phần giao là trung thực</strong>.</li>
+              <li><strong>Lemma 2 (Same-Round QC Uniqueness):</strong> Hai block xung đột <code>X, Y</code> không thể cùng có QC trong cùng vòng <code>r</code> và cùng pha. <em>Chứng minh phản chứng:</em> Giả sử có cả <code>QC(X, r)</code> và <code>QC(Y, r)</code>. Theo Lemma 1, tập ký giao nhau <code>&gt;= f + 1</code> nút nên tồn tại 1 nút trung thực ký cả <code>X</code> và <code>Y</code> ở vòng <code>r</code>, mâu thuẫn quy tắc bỏ phiếu!</li>
             </ul>
-            <div class="callout-warn"><strong>Hai bẫy quan trọng:</strong> (1) <code>W/3</code> trọng số <em>slashable</em> khác với số tiền thực tế bị đốt (còn tùy luật phạt, cửa sổ rút/slashing và bằng chứng có lên chuỗi không). (2) Chống <strong>Long-Range Fork</strong> do khóa cũ đã rút stake đòi hỏi <strong>Weak Subjectivity</strong>: client mới hoặc offline lâu phải bắt đầu từ một recent trusted checkpoint.</div>
+            <div class="callout-warn"><strong>Phản ví dụ tính chặt (n = 3f, q = 2f):</strong> Chia <code>n = 3f</code> thành 3 tập rời nhau cỡ <code>f</code>: <code>H1, H2</code> (trung thực) và <code>B</code> (Byzantine). Đặt <code>Q_X = H1 ∪ B</code> và <code>Q_Y = H2 ∪ B</code> (đều cỡ <code>2f</code>). Phần giao là <code>B</code> (toàn bộ Byzantine!). Trong cùng vòng: <code>H1</code> ký <code>X</code>, <code>H2</code> ký <code>Y</code>, <code>B</code> ký cả hai -> cả hai QC xung đột đều hợp lệ mà không có nút trung thực nào double-vote!</div>
           `
         },
         {
-          heading: "Hiệu năng tối ưu và Asynchronous BFT / DAG",
+          heading: "Xuyên suốt nhiều vòng và quy tắc bỏ phiếu có khóa (Locking)",
           html: `
-            <p>Các kỹ thuật tăng tốc đều có đánh đổi: <em>signature aggregation</em> giảm kích thước QC nhưng tốn công gom share (và không rút ngắn truyền block lớn); <em>sampled committees</em> giảm cử tri nhưng có rủi ro sai số lấy mẫu; <em>faster leader rotation</em> giảm treo khi gặp leader lỗi nhưng tăng lưu lượng đồng bộ view.</p>
-            <p>Trong mô hình <strong>Asynchronous BFT</strong> (không có cận trên độ trễ <code>Δ</code>), định lý bất khả thi <strong>FLP</strong> chặn giao thức tất định kết thúc mọi lúc. Lời giải là dùng ngẫu nhiên hóa (randomized):</p>
+            <p>Lemma 2 chỉ cố định một <code>(round, phase)</code>. Giữa hai vòng <code>r1 &lt; r2</code>, một nút trung thực vẫn có thể ký <code>X</code> ở <code>r1</code> rồi ký nhánh xung đột <code>Y</code> ở <code>r2</code> nếu giao thức thiếu ràng buộc khóa.</p>
+            <p><strong>Trạng thái mỗi validator theo dõi:</strong> <code>locked value</code> (block đang khóa phiếu sau), <code>locked round</code> (vòng tương ứng), <code>high QC</code> (QC có vòng cao nhất từng thấy).</p>
+            <div class="formula-strip">Safe-Vote kiểu HotStuff: Bầu b kèm justifying QC nếu (b extends locked value) HOẶC (justifyingQC.round &gt; locked round)</div>
+            <h3>Ví dụ minh họa (n = 4: A, B, C trung thực; D Byzantine; f = 1, q = 3)</h3>
+            <p>Ở vòng <code>r1</code>, A đề xuất <code>X</code>; A, B, C bầu tạo thành <code>QC(X, r1)</code>.</p>
             <ul>
-              <li><strong>HoneyBadgerBFT:</strong> Đồng thuận bất đồng bộ kèm threshold encryption để ẩn batch giao dịch đến khi chốt thứ tự.</li>
-              <li><strong>Narwhal / Tusk / Bullshark:</strong> Narwhal tách riêng lan truyền dữ liệu khỏi đồng thuận; Tusk và Bullshark sắp thứ tự bất đồng bộ trên đồ thị DAG (Bullshark có fast path khi mạng ổn định). <strong>Jolteon</strong> chạy dưới partial synchrony.</li>
+              <li><strong>Tình huống 1 (Cả 3 khóa trên X):</strong> A, B, C đều khóa tại <code>(X, r1)</code>. Sang <code>r2</code>, D đề xuất <code>Y</code> kèm QC vòng <code>&lt;= r1</code>. Cả A, B, C từ chối -> D có tối đa 1 phiếu, không tạo được <code>QC(Y, r2)</code>.</li>
+              <li><strong>Tình huống 2 (Chỉ A kịp khóa trên X):</strong> B và C chưa nhận tin nên vẫn khóa ở tổ tiên chung của <code>X</code> và <code>Y</code>. Sang <code>r2</code>, B và C được phép bầu <code>Y</code>. Cộng thêm phiếu của D -> vẫn tạo được <strong><code>QC(Y, r2)</code></strong> xung đột ở hai vòng khác nhau!</li>
             </ul>
+            <p><strong>3 điều kiện bắt buộc để chứng minh Finality đầy đủ:</strong> (1) Khi nào validator thiết lập hoặc cập nhật <code>lock</code>; (2) QC nào được phép justify một phiếu ngoài nhánh đang khóa; (3) Chuỗi QC hoặc pha bỏ phiếu nào kích hoạt lệnh <code>commit</code>.</p>
           `
         }
       ],
       lab: {
-        id: "lab-bft-casper",
-        title: "Thực hành: Hội đồng BFT và máy quét Slashing Casper FFG",
-        desc: "Chuyển giữa hai chế độ để kiểm tra ngưỡng quorum n >= 3f + 1 (kể cả phản ví dụ n = 3f) và phát hiện double vote / surround vote."
+        id: "lab-bft-quorum",
+        title: "Thực hành: Bộ kiểm tra Quorum BFT (n >= 3f + 1)",
+        desc: "Thay đổi tổng số validator n và số kẻ phản bội f để kiểm tra cận Safety và Liveness, hoặc thử phản ví dụ n = 3f."
       },
       quiz: [
         {
-          q: "Tại sao hệ thống BFT với n = 3f nút và quorum q = 2f KHÔNG an toàn trước f nút Byzantine?",
+          q: "Tại sao ngưỡng sẵn sàng (Liveness) của BFT yêu cầu q <= n - f?",
           options: [
-            "Vì 2f lớn hơn n - f nên không bao giờ đủ phiếu.",
-            "Vì hai quorum cỡ 2f có thể giao nhau đúng tại tập B gồm f nút Byzantine, cho phép tạo 2 QC xung đột mà không nút trung thực nào vi phạm.",
-            "Vì không có hàm băm nào chạy được khi n chia hết cho 3.",
-            "Vì GST chỉ tồn tại khi n lẻ."
+            "Để giảm băng thông truyền thông.",
+            "Để quorum vẫn hình thành ngay cả khi cả f nút Byzantine im lặng không bỏ phiếu.",
+            "Để nút Byzantine được phép ký hai lần.",
+            "Để chạy được trước GST."
           ],
           correct: 1,
-          explain: "Với H1, H2 (trung thực) và B (Byzantine) đều cỡ f, đặt Q_X = H1 ∪ B và Q_Y = H2 ∪ B thì Q_X ∩ Q_Y = B. Nhóm B ký cả hai nên sinh 2 QC xung đột hợp lệ."
+          explain: "Khi f nút lỗi từ chối bỏ phiếu, chỉ còn n - f nút trung thực tham gia nên ngưỡng q không được vượt quá n - f."
         },
         {
-          q: "Trong Chained HotStuff, khi nào block B0 chính thức được commit?",
-          options: [
-            "Ngay khi proposer gửi block B0 lần đầu.",
-            "Khi có 1 QC trực tiếp cho B0.",
-            "Khi có 3-chain QC liên tiếp B0 -> B1 -> B2 và replica xử lý B3 kèm QC(B2).",
-            "Khi có đủ 2f + 1 báo cáo View-Change."
-          ],
-          correct: 2,
-          explain: "Chained HotStuff dùng 2-chain QC để cập nhật lockedQC và 3-chain QC liên tiếp (kích hoạt khi xử lý B3 mang QC(B2)) để commit block cũ nhất B0."
+          q: "Với n = 3f + 1 và q = 2f + 1, hai quorum bất kỳ giao nhau tối thiểu bao nhiêu nút?",
+          options: ["f nút.", "f + 1 nút (chứa >= 1 nút trung thực).", "2f nút.", "1 nút bất kỳ."],
+          correct: 1,
+          explain: "|Q1 ∩ Q2| >= 2(2f + 1) - (3f + 1) = f + 1 nút. Vì tối đa f Byzantine nên chắc chắn có >= 1 nút trung thực."
         },
         {
-          q: "Trong Casper FFG, một validator ký (s1=2, t1=7) và (s2=3, t2=5). Đây là loại vi phạm nào?",
+          q: "Trong phản ví dụ n = 3f, q = 2f, vì sao cả QC(X, r) và QC(Y, r) đều hình thành mà không nút trung thực nào double-vote?",
           options: [
-            "An toàn, vì không trùng target epoch.",
-            "Double vote.",
-            "Surround vote (vắt ngang bao trùm).",
-            "Lỗi Long-Range Fork."
-          ],
-          correct: 2,
-          explain: "Vì e(s1) < e(s2) < e(t2) < e(t1) (tức 2 < 3 < 5 < 7), phiếu đầu bao trọn nghiêm ngặt phiếu sau nên đây là Surround vote (slashable)."
-        },
-        {
-          q: "Trong Casper FFG, hai checkpoint s -> t cần điều kiện gì để s (đã justified) trở thành Finalized?",
-          options: [
-            "Chỉ cần một supermajority link tới bất kỳ hậu duệ nào trong tương lai.",
-            "Cần một supermajority link tới con trực tiếp thỏa e(t) = e(s) + 1.",
-            "Cần 100% validator trên mạng đồng ý.",
-            "Cần chờ ít nhất 100 epoch."
+            "Vì nút trung thực không kiểm tra chữ ký.",
+            "Vì phần giao Q_X ∩ Q_Y = B gồm toàn f nút Byzantine, chỉ chúng ký cả hai.",
+            "Vì q = 2f lớn hơn n.",
+            "Vì timeout bằng 0."
           ],
           correct: 1,
-          explain: "Justification không đòi hỏi epoch kề nhau, nhưng Finalization yêu cầu s đã justified và có supermajority link tới con trực tiếp e(t) = e(s) + 1."
+          explain: "H1 chỉ ký X, H2 chỉ ký Y; chỉ nhóm B (nằm trọn ở phần giao) ký cả hai nên hai QC xung đột cùng tồn tại."
         },
         {
-          q: "Hai chứng nhận dùng hai ngưỡng quorum α1 và α2 trên cùng snapshot validator (tỷ trọng Byzantine β). Điều kiện đảm bảo có ít nhất 1 nút trung thực ở phần giao là gì?",
+          q: "Theo Safe-Vote Predicate kiểu HotStuff, validator chấp nhận đề xuất hợp lệ b kèm QC_j khi nào?",
           options: [
-            "α1 + α2 > 1 + β.",
-            "α1 * α2 > β.",
-            "α1 - α2 >= 2/3.",
-            "α1 + α2 >= 2."
+            "Chỉ khi b được proposer cũ đề xuất.",
+            "Khi b mở rộng locked value HOẶC round(QC_j) > locked round.",
+            "Mọi lúc miễn là chưa quá timeout.",
+            "Chỉ khi round(QC_j) < locked round."
           ],
-          correct: 0,
-          explain: "Phần giao có trọng số ít nhất (α1 + α2 - 1)W. Để lớn hơn phần Byzantine βW thì cần α1 + α2 - 1 > β, hay α1 + α2 > 1 + β."
+          correct: 1,
+          explain: "Safe-vote cho phép tiếp nối nhánh đang khóa, hoặc chuyển nhánh nếu có justifying QC ở vòng cao hơn khóa hiện tại."
         },
         {
-          q: "Vì sao mạng Proof-of-Stake cần giả định Weak Subjectivity (checkpoint gần đây đáng tin)?",
+          q: "Trong mô hình Partial Synchrony, thuộc tính nào được giữ vững ngay cả trước GST?",
+          options: ["Cả Safety và Liveness.", "Chỉ Safety.", "Chỉ Liveness.", "Không thuộc tính nào."],
+          correct: 1,
+          explain: "Safety dựa vào giao quorum và locking nên luôn đúng cả khi mạng lag trước GST; Liveness mới cần sau GST."
+        },
+        {
+          q: "Lemma 2 (Same-Round QC Uniqueness) đã đủ để chứng minh Finality xuyên suốt nhiều vòng chưa?",
           options: [
-            "Để thay thế hoàn toàn chữ ký số.",
-            "Để giảm phí gas giao dịch.",
-            "Để client mới hoặc offline quá lâu từ chối nhánh Long-Range Fork do validator cũ đã rút stake ký.",
-            "Để tăng tốc độ gom chữ ký aggregation."
+            "Đủ hoàn toàn.",
+            "Chưa đủ: cần thêm quy tắc khóa (lock update) và điều kiện commit để loại trừ hai QC xung đột ở hai vòng khác nhau.",
+            "Đủ nếu dùng n = 3f.",
+            "Chỉ cần thay đổi hàm băm."
           ],
-          correct: 2,
-          explain: "Validator đã rút stake không còn gì để bị slashing nữa, nhưng vẫn có thể dùng khóa cũ tạo chuỗi giả từ Genesis. Recent trusted checkpoint chặn đứng tấn công này."
+          correct: 1,
+          explain: "Tình huống 2 ở n = 4 chứng minh hai QC xung đột vẫn có thể xuất hiện ở r1 và r2 khác nhau nếu chỉ một phần nút kịp khóa."
         }
       ]
     },
     {
-      id: "lecture-4",
-      shortLabel: "L4",
-      navTitle: "Thực thi, Rollup & Shard",
-      navSub: "Lecture 4 (1-4)",
-      title: "Thực thi, song song hóa, Rollups và Sharding",
-      summary: "Hiểu máy trạng thái tất định, gas EIP-1559, cách chạy song song không đổi kết quả, và hai chiến lược mở rộng quy mô lớn: Layer 2 Rollups và Sharding.",
-      source: "Lecture4-Part1 đến Part4 (88 slides, FIT HCMUS)",
-      analogyTitle: "Ẩn dụ: Quầy thu ngân siêu thị và đưa bếp ra ngoài",
-      analogyText: "Đồng thuận mới thống nhất danh sách hóa đơn; tầng thực thi là cô thu ngân quét từng món và chốt sổ. Muốn nhanh hơn, ta mở nhiều làn thu ngân song song nhưng cuối ngày phải khớp từng xu như chạy một làn. Muốn phục vụ cả triệu khách, ta đưa bếp nấu ra ngoài (Rollups) chỉ nộp hóa đơn chốt về trụ sở, hoặc chia trụ sở thành nhiều chi nhánh (Sharding).",
+      id: "lecture-3-2",
+      shortLabel: "II",
+      navTitle: "Part II: PBFT, Tendermint, HotStuff",
+      navSub: "Lecture3-PartII.md",
+      title: "Lecture 3 (Part II): PBFT, Tendermint và Chained HotStuff",
+      summary: "Nắm bằng chứng commit, cơ chế đổi leader, phác thảo chứng minh Safety xuyên vòng, Pacemaker và Optimistic Responsiveness của ba họ giao thức BFT kinh điển.",
+      source: "Lecture3-PartII.md (17 slides, FIT HCMUS)",
+      analogyTitle: "Ẩn dụ: Ba cách điều hành cuộc họp nhanh gọn",
+      analogyText: "PBFT giống cuộc họp mọi người đều hô to cho tất cả cùng nghe qua 2 lượt biểu quyết. Tendermint có thêm chốt khóa PoLC để không ai lật kèo sang vòng sau. Chained HotStuff giống dây chuyền lắp ráp ô tô: mỗi vòng chỉ cần gửi 1 phiếu cho leader gom lại thành QC nén, giảm lưu lượng phiếu từ bậc hai O(n^2) xuống tuyến tính O(n)!",
       sections: [
         {
-          heading: "Máy trạng thái, UTXO vs Account, Gas và EIP-1559",
+          heading: "So sánh tổng quan 3 giao thức BFT",
           html: `
-            <p>Mọi block có dạng <code>B = (H, txs, receipts)</code>. Hàm chuyển trạng thái <code>δ(σ, tx) -> σ'</code> phải <strong>tuyệt đối tất định</strong>: cấm dùng đồng hồ thực của máy (wall-clock), số ngẫu nhiên chưa cam kết (uncommitted RNG) và off-chain I/O. Mọi edge case (overflow, timestamp drift, block rỗng, re-entrancy, self-call) phải đặc tả giống hệt nhau để tránh lệch fork.</p>
-            <ul>
-              <li><strong>4 điều kiện Transaction validity:</strong> Authenticity (chữ ký), Freshness (<code>nonce</code>), Affordability (đủ tiền ứng trước), và Resource budget (<code>gasLimit >= intrinsic cost</code>).</li>
-              <li><strong>4 điều kiện Block validity:</strong> Parent linkage, Resource limits, Commitment consistency (khớp <code>state-root</code> và <code>receipts-root</code>), và Header sanity.</li>
-              <li><strong>UTXO vs Account/Balance:</strong> UTXO (như tiền mặt tờ lẻ) dễ song song hóa tự nhiên và thân thiện SPV. Account/Balance (như tài khoản ngân hàng) biểu đạt logic smart contract dễ hơn nhưng cần access-list khi song song. Cam kết trạng thái tiến từ <strong>Merkle-Patricia Trie</strong> sang <strong>Verkle Tree</strong> (dùng vector commitments) để witness nhỏ hơn, thuận lợi cho stateless clients.</li>
-              <li><strong>Gas và EIP-1559:</strong> Định giá đủ 3 trục (compute, storage, bandwidth) và áp trần/bỏ bớt refund để chặn trò <em>gas token</em>. Phí gồm <strong>Base fee</strong> (tự chỉnh biên độ tối đa <code>±12.5%</code> mỗi block, bị đốt) cộng <strong>Priority tip</strong> (cho proposer).</li>
-            </ul>
-          `
-        },
-        {
-          heading: "Thực thi song song tất định (Parallel Execution)",
-          html: `
-            <p>Song song hóa giữ cứng 2 bất biến: thứ tự giao dịch đã được consensus cố định, và kết quả (<code>receipts, logs, state-root</code>) phải giống hệt chạy tuần tự.</p>
-            <ul>
-              <li><strong>Điều kiện giao hoán:</strong> Với tập đọc/ghi <code>(R_i, W_i)</code> (gồm cả balance, nonce ngầm), hai tx giao hoán khi <code>W_i ∩ R_j = W_j ∩ R_i = W_i ∩ W_j = ∅</code>. Ở <strong>UTXO</strong>, input bị tiêu thụ phải coi là <strong>write-locked (consume)</strong> để không bị double-spend.</li>
-              <li><strong>Hai cách tiếp cận:</strong> <em>OCC / Speculative</em> (cứ chạy song song trước rồi validate, abort/replay nếu xung đột) và <em>Static Declarations</em> (khai báo trước access set, không abort). Bộ lập lịch <strong>Kahn's algorithm</strong> tie-break theo chỉ mục block; bộ thực thi tối thiểu có 5 pha: <code>Trace -> Build G -> Topo schedule -> Commit (theo index order) -> Retry (serial lane)</code>.</li>
-              <li><strong>Mô hình hiệu năng:</strong> Định luật Amdahl <code>S(k) = 1 / (ρ + (1 - ρ) / k)</code>; xác suất đụng độ hotspot <code>Σ π(x)^2</code>; chi phí abort OCC <code>M = 1 + a · c_r</code> (tốc độ hiệu dụng <code>≈ S(k) / M</code>).</li>
-              <li><strong>Thiết kế contract thân thiện song song:</strong> Dùng per-user submaps, price buckets (thay pool AMM nguyên khối), append-only logs; tránh biến đếm toàn cục (global counter). Luôn gắn kết quả suy đoán theo <code>parent block hash</code> để chống reorg leakage.</li>
-            </ul>
-          `
-        },
-        {
-          heading: "Rollups: Optimistic Rollup vs ZK Rollup",
-          html: `
-            <p>Rollup chuyển thực thi ra L2 nhưng neo toàn vẹn trên L1, dựa vào 3 bất biến: <strong>Safety</strong>, <strong>Liveness</strong> (qua <em>force-inclusion</em> ở L1 delayed inbox khi sequencer kiểm duyệt), và <strong>Data Availability (DA)</strong>.</p>
+            <p>Giả định chung từ Part I: <code>n = 3f + 1</code>, tối đa <code>f</code> Byzantine, <code>q = 2f + 1</code>, thông điệp xác thực, partial synchrony (trễ <code>&lt;= Δ</code> sau GST).</p>
             <div class="table-wrap">
               <table class="data-table">
-                <caption>So sánh hai kiến trúc Rollup chính</caption>
+                <caption>Đối chiếu PBFT, Tendermint và Chained HotStuff</caption>
                 <thead>
                   <tr>
                     <th scope="col">Tiêu chí</th>
-                    <th scope="col">Optimistic Rollup (OPRollup)</th>
-                    <th scope="col">ZK Rollup (zkRollup)</th>
+                    <th scope="col">PBFT</th>
+                    <th scope="col">Tendermint</th>
+                    <th scope="col">Chained HotStuff</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Cơ chế</th><td>Hoãn xác minh: ai thấy sai gửi fraud proof (bisection xuống 1 bước trên L1) trong <code>W_ch</code>.</td><td>Xác minh trước: nộp validity proof <code>π</code> (SNARK/STARK) chứng minh đúng ngay khi đăng.</td></tr>
-                  <tr><th scope="row">Giả định chính</th><td>Ít nhất 1 challenger trung thực trong cửa sổ <code>W_ch</code>.</td><td>Proof system sound, circuit đúng, prover hoạt động (liveness).</td></tr>
-                  <tr><th scope="row">Rút L2 về L1</th><td><code>T_post + T_L1final + W_ch</code> (chậm, thường nhiều ngày).</td><td><code>T_prove + T_post + T_L1final</code> (nhanh hơn nhiều).</td></tr>
+                  <tr><th scope="row">Số pha phiếu / vòng</th><td><code>prepare</code> + <code>commit</code></td><td><code>prevote</code> + <code>precommit</code></td><td><code>1 vote / view</code> (pipeline)</td></tr>
+                  <tr><th scope="row">Bằng chứng commit</th><td>Commit quorum (<code>2f + 1</code>)</td><td>Precommit quorum (<code>2f + 1</code>)</td><td><strong>3-chain của các QC</strong> liên tiếp</td></tr>
+                  <tr><th scope="row">Cơ chế khóa</th><td><code>prepared-local</code> + <code>View-Change</code></td><td>Khóa tại <code>PoLC</code> (<code>2f + 1</code> prevotes)</td><td><code>lockedQC</code> cập nhật theo <strong>2-chain</strong></td></tr>
+                  <tr><th scope="row">Phục hồi leader</th><td>Thu <code>2f + 1</code> View-Change -> <code>New-View</code></td><td>Đổi round, trích dẫn <code>PoLC</code> cũ</td><td>Leader chọn <code>highQC</code> cao nhất từ <code>New-View</code></td></tr>
+                  <tr><th scope="row">Lưu lượng vote*</th><td><code>O(n^2)</code></td><td><code>O(n^2)</code></td><td><strong><code>O(n)</code></strong></td></tr>
                 </tbody>
               </table>
             </div>
+            <p><em>*Lưu lượng phiếu all-to-all chuẩn của PBFT/Tendermint so với phiếu do leader gom kèm QC nén của HotStuff (không tính truyền tải block).</em></p>
+          `
+        },
+        {
+          heading: "Chi tiết và phác thảo chứng minh Safety của từng giao thức",
+          html: `
+            <h3>1. PBFT (Pre-Prepare -> Prepare -> Commit)</h3>
             <ul>
-              <li><strong>SNARK vs STARK:</strong> SNARK proof ngắn, verify rẻ nhưng nhiều lược đồ cần trusted setup. STARK không cần trusted setup (transparent), prover nhanh ở quy mô lớn nhưng proof to hơn (khắc phục dần bằng recursion).</li>
-              <li><strong>Nơi lưu DA:</strong> <code>Calldata</code> (vĩnh viễn, đắt) vs <code>Blobs EIP-4844</code> (rẻ, hết hạn nên watcher phải tải kịp) vs <code>External DA</code> (thêm giả định tin cậy ủy ban). Thông điệp <code>L2 &lt;-> L1 &lt;-> L2</code> luôn <strong>bất đồng bộ và idempotent</strong>, tuyệt đối không coi là nguyên tử mặc định.</li>
+              <li><strong>Pre-prepare:</strong> Primary gán digest yêu cầu <code>d</code> vào số thứ tự <code>s</code> trong view <code>v</code>.</li>
+              <li><strong>Prepare:</strong> Backup multicast <code>Prepare</code>. Đạt <code>prepared-local</code> khi có 1 <code>Pre-Prepare</code> khớp và <code>2f</code> <code>Prepare</code> từ các backup khác nhau (tổng <code>2f + 1</code> replica).</li>
+              <li><strong>Commit:</strong> Sau khi <code>prepared-local</code>, đạt <code>committed-local</code> khi nhận <code>2f + 1</code> thông điệp <code>Commit</code> khớp.</li>
+              <li><strong>View-Change Safety:</strong> Một <code>committed-local</code> có <code>2f + 1</code> người gửi Commit nên ít nhất <code>f + 1</code> nút trung thực đã <code>prepared</code>. Mọi tập <code>2f + 1</code> báo cáo <code>View-Change</code> đều giao với nhóm đó, nên bằng chứng không mất. Primary mới bắt buộc chọn <em>prepared certificate có view cao nhất</em> được báo cáo.</li>
+            </ul>
+            <h3>2. Tendermint (Prevote -> Precommit)</h3>
+            <ul>
+              <li><strong>Proposal &amp; Prevote:</strong> Đề xuất block <code>b</code> tại <code>(height h, round r)</code>. Validator prevote cho <code>b</code> (hợp lệ và khớp lock) hoặc <code>nil</code>.</li>
+              <li><strong>PoLC &amp; Precommit:</strong> <code>2f + 1</code> prevotes cho <code>b</code> tạo thành <strong>PoLC (Proof of Lock Change)</strong>, khiến validator khóa/cập nhật khóa lên <code>b</code> và gửi <code>precommit(b)</code>; ngược lại <code>precommit(nil)</code>.</li>
+              <li><strong>Commit &amp; Mở khóa:</strong> <code>2f + 1</code> precommits cho <code>b</code> tại <code>(h, r)</code> thì commit. Chỉ mở khóa khi có <strong>PoLC ở round sau</strong> hoặc <strong>PoLC cho <code>nil</code></strong>.</li>
+              <li><strong>Safety xuyên vòng:</strong> Precommit quorum để lại <code>&gt;= f + 1</code> nút trung thực khóa trên <code>b</code>. Giả sử có <code>r' &gt; r</code> sớm nhất xuất hiện PoLC cho <code>x ≠ b</code>: vì chưa có PoLC xung đột trước <code>r'</code>, <code>f + 1</code> nút đó không thể prevote <code>x</code> tại <code>r'</code> -> tối đa còn <code>2f</code> phiếu, mâu thuẫn ngưỡng <code>2f + 1</code>!</li>
+            </ul>
+            <h3>3. Chained HotStuff (3-Chain Commit)</h3>
+            <ul>
+              <li><strong>Cấu trúc chuỗi:</strong> <code>B0 (QC) -> B1 (QC) -> B2 (QC) -> B3</code> (các block <code>B0, B1, B2</code> chứng nhận ở các view liên tiếp và nối cha-con trực tiếp). Khi xử lý <code>B3</code> kèm <code>QC(B2)</code>, replica commit <strong><code>B0</code></strong> và tổ tiên chưa commit.</li>
+              <li><strong>Quy tắc:</strong> Bầu tối đa 1 lần/view theo Safe-Vote Rule. <strong>2-chain</strong> cập nhật <code>lockedQC</code>; <strong>3-chain</strong> commit <code>B0</code>. Leader thu <code>New-View</code> và nối vào <code>highQC</code> cao nhất.</li>
+              <li><strong>3-Chain Safety:</strong> 3-chain để lại <code>&gt;= f + 1</code> cử tri trung thực của <code>B2</code> đang khóa trên nhánh <code>B0</code>. Xét QC đầu tiên ở view sau <code>B2</code> xung đột với <code>B0</code>: quorum của nó giao với nhóm <code>f + 1</code> bị khóa đó, đòi hỏi justifying QC xung đột có view cao hơn <code>lockedQC</code>, điều không thể tồn tại vì các view xen giữa đã thuộc 3-chain.</li>
             </ul>
           `
         },
         {
-          heading: "DA Sharding (DAS) và Execution Sharding",
+          heading: "Pacemaker, Optimistic Responsiveness và các kịch bản sự cố",
           html: `
             <ul>
-              <li><strong>DA Sharding (<code>Commit -> Encode -> Sample</code>):</strong> Dùng <strong>2D Reed-Solomon</strong> mở rộng <code>k × k</code> thành <code>2k × 2k</code> (EDS): chỉ cần <code>&gt;= 50%</code> mảnh mỗi hàng/cột là tái tạo lại 100%. Ghép với cam kết <strong>KZG</strong> (Ethereum EIP-4844 proto-danksharding / danksharding) hoặc <strong>NMT</strong> (Celestia) và fraud proof chống bad encoding.</li>
-              <li><strong>Số mẫu lấy ngẫu nhiên DAS:</strong> Nếu kẻ xấu giấu tỷ lệ <code>f</code> mảnh, cần <code>s &gt;= ceil((λ · ln 2) / (-ln(1 - f)))</code> mẫu để xác suất bỏ sót <code>&lt;= 2^(-λ)</code>. Ví dụ <code>f = 0.25, λ = 40</code> cần khoảng <code>97</code> mẫu; <code>f = 0.1, λ = 60</code> cần <code>395</code> mẫu (slide gốc ghi nhầm 921).</li>
-              <li><strong>Execution Sharding:</strong> Chia state thành nhiều shard, <strong>xáo trộn validator mỗi epoch</strong> chống adaptive corruption. Ba mẫu nguyên tử xuyên shard: <strong>2PC</strong> (<code>≈ 2Δ</code>, blocking), <strong>Async Receipts</strong> (không half-commit, chịu reorg tốt, chậm hơn), và <strong>HTLC-style</strong> (giam thanh khoản). Tiêu biểu: <strong>Polkadot</strong> (relay chain + XCM/XCMP) và <strong>NEAR Nightshade</strong> (1 chuỗi logic duy nhất).</li>
+              <li><strong>Pacemaker &amp; Timeouts:</strong> Trước GST tin trễ nên liên tục đổi view. Sau GST, tiến triển đòi hỏi các replica <em>chồng lấp đủ lâu (overlap)</em> trong một view có leader trung thực. Ngân sách timeout phải gồm: đồng bộ view + đề xuất + bỏ phiếu.</li>
+              <li><strong>Optimistic Responsiveness:</strong> Trong mạng kịp thời và leader trung thực, tốc độ tiến triển bám theo <strong>độ trễ thực tế của thông điệp</strong> thay vì chờ hết cận trên <code>Δ</code>.
+                <ul>
+                  <li><em>HotStuff:</em> Sau đồng bộ view, leader tiến ngay khi nhận đủ proposal và vote.</li>
+                  <li><em>PBFT:</em> Đổi view đòi hỏi thu thập và xác minh các prepared certificates.</li>
+                  <li><em>Tendermint:</em> Proposer có thể phải chờ thêm để học được PoLC mới nhất trước khi validator tiến triển.</li>
+                </ul>
+              </li>
+              <li><strong>3 kịch bản sự cố:</strong> (1) <em>Faulty leader:</em> nói hai lời hoặc giấu proposal làm treo round -> timeout đổi leader. (2) <em>Conflicting QCs:</em> HotStuff có thể tạo QC cho các fork ở <em>các view khác nhau</em>; block chỉ commit chắc khi đạt đủ 3-chain. (3) <em>Delayed messages:</em> ngay cả leader trung thực vẫn có thể bị timeout trước GST.</li>
             </ul>
           `
         }
       ],
       lab: {
-        id: "lab-exec-das",
-        title: "Thực hành: Định luật Amdahl (song song) và lấy mẫu DAS",
-        desc: "Thử kéo tỷ lệ xung đột để xem giới hạn tăng tốc song song, hoặc chuyển sang tab lấy mẫu lưới 2D Reed-Solomon để bắt quả tang block giấu dữ liệu."
+        id: "lab-bft-protocols",
+        title: "Thực hành: So sánh lưu lượng vote O(n^2) vs O(n)",
+        desc: "Kéo số validator n để thấy chi phí phiếu bầu của PBFT/Tendermint bùng nổ bậc hai so với Chained HotStuff tuyến tính."
       },
       quiz: [
         {
-          q: "Trong mô hình thực thi song song cho UTXO, vì sao hai giao dịch cùng đọc để tiêu thụ một UTXO #100 phải bị xem là xung đột?",
+          q: "Trong PBFT, một backup đạt trạng thái prepared-local khi nào?",
           options: [
-            "Vì UTXO không có khóa công khai.",
-            "Vì input bị tiêu thụ phải được mô hình hóa như write-locked (consume) để đảm bảo chỉ tiêu thụ đúng 1 lần.",
-            "Vì thuật toán Kahn không hỗ trợ số chẵn.",
-            "Vì phí gas của UTXO thay đổi ngẫu nhiên."
+            "Chỉ cần nhận 1 thông điệp Pre-Prepare.",
+            "Có 1 Pre-Prepare khớp và 2f thông điệp Prepare từ các backup khác nhau (tổng 2f + 1).",
+            "Có 2f + 1 thông điệp View-Change.",
+            "Có đủ 3-chain QC."
           ],
           correct: 1,
-          explain: "Dù nhìn bề mặt không ghi chung khóa mới, hai giao dịch cùng tiêu một UTXO là double-spend nên input phải được coi là write-locked (consume)."
+          explain: "prepared-local đòi hỏi 1 Pre-Prepare khớp cộng 2f Prepare từ các backup phân biệt."
         },
         {
-          q: "Theo định luật Amdahl với tỷ lệ xung đột ρ = 0.5 và k = 4 luồng CPU, mức tăng tốc lý tưởng S(4) tối đa là bao nhiêu?",
+          q: "Trong Tendermint, điều gì cho phép validator mở khóa (unlock) khỏi block b đang khóa?",
           options: [
-            "4.0 lần.",
-            "3.2 lần.",
-            "1.6 lần.",
-            "0.5 lần."
+            "Chờ hết 10 giây tự động mở khóa.",
+            "Một PoLC ở round sau hoặc một PoLC cho nil.",
+            "Đề xuất mới từ bất kỳ proposer nào.",
+            "Một phiếu precommit đơn lẻ."
           ],
+          correct: 1,
+          explain: "Trong Tendermint, khóa chỉ cập nhật/giải phóng khi xuất hiện PoLC (2f + 1 prevotes) ở round cao hơn hoặc PoLC cho nil."
+        },
+        {
+          q: "Trong Chained HotStuff, 2-chain và 3-chain có vai trò khác nhau như thế nào?",
+          options: [
+            "2-chain cập nhật lockedQC; 3-chain liên tiếp (kích hoạt bởi B3 kèm QC(B2)) commit block cũ nhất B0.",
+            "2-chain commit ngay; 3-chain chỉ để đổi leader.",
+            "Cả hai chỉ cập nhật highQC.",
+            "3-chain xóa toàn bộ các khóa cũ."
+          ],
+          correct: 0,
+          explain: "Pipeline HotStuff dùng 2-chain để đặt lock và 3-chain liên tiếp để chốt block B0."
+        },
+        {
+          q: "Ưu thế về lưu lượng phiếu bầu chuẩn của Chained HotStuff so với PBFT và Tendermint là gì?",
+          options: [
+            "O(1) không phụ thuộc n.",
+            "O(n) tuyến tính nhờ leader gom vote thành QC nén, so với O(n^2) all-to-all.",
+            "O(n^3) an toàn hơn.",
+            "Giống hệt nhau."
+          ],
+          correct: 1,
+          explain: "Thay vì mọi nút gửi phiếu cho mọi nút khác (O(n^2)), HotStuff gửi vote về leader gom lại (O(n))."
+        },
+        {
+          q: "Optimistic Responsiveness có nghĩa là gì?",
+          options: [
+            "Luôn chờ đủ hết thời gian Δ mới tiến sang vòng mới.",
+            "Trong điều kiện mạng tốt và leader trung thực, tốc độ tiến triển bám theo độ trễ thông điệp thực tế thay vì cận trên Δ.",
+            "Chấp nhận cả block sai chữ ký để chạy nhanh hơn.",
+            "Chạy được không cần mạng Internet."
+          ],
+          correct: 1,
+          explain: "Khi mạng êm và leader tốt, giao thức tiến ngay khi gom đủ phiếu theo độ trễ mạng thực."
+        },
+        {
+          q: "Phát biểu nào đúng về các QC trong Chained HotStuff?",
+          options: [
+            "Hai nhánh xung đột không bao giờ có QC kể cả ở các view khác nhau.",
+            "HotStuff có thể tạo QC cho các fork ở các view khác nhau; chỉ block đạt đủ 3-chain mới commit chắc chắn.",
+            "Mỗi view được bầu tối đa 2 block xung đột.",
+            "Chữ ký leader thay thế hoàn toàn QC."
+          ],
+          correct: 1,
+          explain: "Same-Round QC Uniqueness chỉ cấm 2 QC cùng view; khác view vẫn có thể tạo QC xung đột cho tới khi bị điều kiện 3-chain khóa chặt."
+        }
+      ]
+    },
+    {
+      id: "lecture-3-3",
+      shortLabel: "III",
+      navTitle: "Part III: Stake & Casper FFG",
+      navSub: "Lecture3-PartIII.md",
+      title: "Lecture 3 (Part III): Stake-Weighted Quorums và Casper FFG",
+      summary: "Chuyển từ đếm đầu người sang trọng số cổ phần, hiểu cơ chế Justified và Finalized của Casper FFG, hai luật Slashing, Accountable Safety và Weak Subjectivity.",
+      source: "Lecture3-PartIII.md (18 slides, FIT HCMUS)",
+      analogyTitle: "Ẩn dụ: Đại hội cổ đông có đặt tiền bảo chứng",
+      analogyText: "Trên mạng công khai ai cũng tạo được nghìn nick ảo, nên không thể chia mỗi máy 1 phiếu. Proof-of-Stake (PoS) chia quyền biểu quyết theo số tiền đặt cọc (stake): ai góp 10% tiền cọc có 10% trọng số phiếu. Và nếu bắt được bằng chứng một cổ đông ký gian hai đầu, hệ thống thẳng tay cắt tiền cọc (slashing) của người đó!",
+      sections: [
+        {
+          heading: "Quorum có trọng số (Stake-Weighted Quorums)",
+          html: `
+            <p>Xét tập validator <code>V = {v1, ..., vn}</code> có trọng số <code>w_i &gt; 0</code> cố định trong phân tích; tổng trọng số <code>W = w(V)</code>; tập Byzantine <code>B</code> có <code>W_B = w(B)</code> và tỷ trọng <code>β = W_B / W</code>. Quorum ngưỡng <code>α ∈ (1/2, 1]</code> thỏa <code>w(Q) &gt;= αW</code> (mỗi định danh validator tính 1 phiếu nhân trọng số <code>w_i</code>).</p>
+            <div class="formula-strip">w(Q1 ∩ Q2) &gt;= (2α - 1)W   |   w((Q1 ∩ Q2) \\ B) &gt;= (2α - 1 - β)W   =>   an toàn khi 2α - 1 &gt; β</div>
+            <ul>
+              <li>Ngưỡng chuẩn <strong><code>α = 2/3</code></strong> đủ an toàn khi <strong><code>β &lt; 1/3</code></strong>.</li>
+              <li><strong>Ví dụ số:</strong> <code>W = 100</code>, <code>W_B = 30</code>, <code>α = 2/3</code> (<code>q = 66.67</code>). Nếu <code>w(Q1) = w(Q2) = 67</code> thì <code>w(Q1 ∩ Q2) &gt;= 67 + 67 - 100 = 34</code>, suy ra ít nhất <code>34 - 30 = 4</code> trọng số trung thực ở phần giao!</li>
+              <li><strong>Epochs &amp; Committees:</strong> Tại biên epoch, thành viên và trọng số thay đổi nên chứng minh finality xuyên epoch cần thêm <em>reconfiguration rule</em>. Lấy mẫu <em>committees</em> nhỏ có thể làm tỷ trọng Byzantine cục bộ lệch khỏi toàn tập validator -> cần thêm cận xác suất riêng.</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Casper FFG: Justified, Finalized và hai điều kiện Slashing",
+          html: `
+            <p>Mỗi checkpoint <code>c</code> có epoch <code>e(c)</code> và block root. Phiếu bầu <code>(s, t)</code> nối nguồn <code>s</code> tới đích muộn hơn <code>t</code> (<code>e(s) &lt; e(t)</code>). Một <strong>supermajority link</strong> <code>s -> t</code> được ít nhất <code>2W/3</code> trọng số ủng hộ (ví dụ: <code>Genesis C0 --(0.68W)--> C1 --(0.70W)--> C2 --(0.69W)--> C3</code>).</p>
+            <ul>
+              <li><strong>Justified:</strong> <code>Genesis</code> mặc định là justified. Checkpoint <code>t</code> là justified khi có supermajority link <code>s -> t</code> từ một <code>s</code> đã justified <em>(không nhất thiết hai epoch kề nhau)</em>.</li>
+              <li><strong>Finalized:</strong> Checkpoint justified <code>s</code> trở thành finalized khi có supermajority link <code>s -> t</code> tới <strong>con trực tiếp</strong> trong cây checkpoint: <strong><code>e(t) = e(s) + 1</code></strong>.</li>
+            </ul>
+            <div class="callout-warn"><strong>Hai điều kiện Slashing (với 2 phiếu phân biệt (s1, t1) và (s2, t2) cùng 1 validator ký):</strong>
+              <ul>
+                <li><strong>Double vote:</strong> <code>e(t1) = e(t2)</code> (bầu hai đích khác nhau ở cùng epoch).</li>
+                <li><strong>Surround vote:</strong> <code>e(s1) &lt; e(s2) &lt; e(t2) &lt; e(t1)</code> (khoảng phiếu này bao trọn nghiêm ngặt khoảng phiếu kia).</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          heading: "Accountable Safety, giới hạn Slashing và Weak Subjectivity",
+          html: `
+            <ul>
+              <li><strong>Accountable Safety (trọng số cố định):</strong> Hai checkpoint xung đột không thể cùng được finalized, trừ khi ít nhất <strong><code>W/3</code></strong> trọng số ký phiếu vi phạm điều kiện slashing.
+                <ul>
+                  <li>Hai supermajority link bất kỳ giao nhau ít nhất <code>W/3</code> trọng số.</li>
+                  <li>Hai checkpoint justified xung đột cùng độ cao -> bắt buộc phạm <strong>double votes</strong>.</li>
+                  <li>Hai checkpoint finalized xung đột khác độ cao -> một justification link nhánh này vắt ngang link chốt con trực tiếp nhánh kia -> phạm <strong>surround votes</strong> (nếu không đã rơi vào double votes).</li>
+                </ul>
+              </li>
+              <li><strong>Giới hạn của Slashing:</strong> Hình phạt phụ thuộc quy tắc phạt và việc bằng chứng có được đưa lên chuỗi được chấp nhận hay không. Slashing làm tấn công <em>truy cứu trách nhiệm (attributable) và tốn kém</em>, nhưng không loại trừ tuyệt đối kẻ nắm đủ stake.</li>
+              <li><strong>Weak Subjectivity &amp; Long-Range Fork:</strong> Validator có thể rút stake và rời tập hoạt động. Kẻ tấn công giữ khóa ký cũ tạo nhánh giả từ quá khứ: với client mới đồng bộ từ Genesis, các chữ ký cũ trông vẫn hợp lệ! Giải pháp: client mới hoặc offline lâu cần một <strong>trusted checkpoint đủ gần</strong> theo <em>weak-subjectivity period</em>, rồi mới tự xác minh tiếp.</li>
+            </ul>
+          `
+        }
+      ],
+      lab: {
+        id: "lab-casper-slashing",
+        title: "Thực hành: Máy quét Slashing Casper FFG",
+        desc: "Chọn hai phiếu bầu (s1 -> t1) và (s2 -> t2) để trực quan hóa vòm epoch và tự động phát hiện Double Vote, Surround Vote hay An toàn."
+      },
+      quiz: [
+        {
+          q: "Với W = 100, W_B = 30, α = 2/3, hai quorum đều có trọng số 67. Trọng số trung thực tối thiểu ở phần giao là bao nhiêu?",
+          options: ["0.", "4.", "30.", "34."],
+          correct: 1,
+          explain: "Phần giao ít nhất 67 + 67 - 100 = 34; trừ đi tối đa 30 Byzantine còn ít nhất 4 trọng số trung thực."
+        },
+        {
+          q: "Trong Casper FFG, một checkpoint s (đã justified) trở thành Finalized khi nào?",
+          options: [
+            "Khi có supermajority link tới bất kỳ hậu duệ nào sau đó.",
+            "Khi có supermajority link s -> t tới con trực tiếp thỏa e(t) = e(s) + 1.",
+            "Khi nhận đủ 50% trọng số.",
+            "Khi không có giao dịch nào trong epoch đó."
+          ],
+          correct: 1,
+          explain: "Justification không đòi hỏi epoch kề nhau, nhưng Finalization đòi hỏi link tới con trực tiếp e(t) = e(s) + 1."
+        },
+        {
+          q: "Một validator ký phiếu (1 -> 6) và (2 -> 4). Đây là vi phạm gì?",
+          options: ["An toàn.", "Double vote.", "Surround vote.", "Long-range fork."],
           correct: 2,
-          explain: "S(k) = 1 / (ρ + (1 - ρ)/k) = 1 / (0.5 + 0.5/4) = 1 / 0.625 = 1.6 lần. Điểm nóng xung đột làm giảm mạnh hiệu quả thêm nhân CPU."
+          explain: "Vì 1 < 2 < 4 < 6, phiếu đầu bao trọn nghiêm ngặt phiếu sau nên là Surround vote."
         },
         {
-          q: "Cơ chế EIP-1559 tách phí giao dịch thành hai thành phần nào?",
-          options: [
-            "Phí lưu trữ vĩnh viễn và phí rút tiền.",
-            "Base fee (tự chỉnh theo tải, biên độ như ±12.5%, thường bị đốt) và Priority tip (trả cho proposer).",
-            "Phí xác thực chữ ký và phí mạng ngang hàng.",
-            "Phí gas token và phí hoàn tiền (refund)."
-          ],
+          q: "Một validator ký phiếu (1 -> 5) và (3 -> 5). Đây là vi phạm gì?",
+          options: ["An toàn.", "Double vote.", "Surround vote.", "Không hợp lệ do s > t."],
           correct: 1,
-          explain: "Base fee điều chỉnh tự động bám mục tiêu tải block và bị đốt bỏ, còn priority tip khuyến khích proposer ưu tiên đưa giao dịch vào block."
+          explain: "Hai phiếu phân biệt có cùng target epoch e(t1) = e(t2) = 5 nên là Double vote."
         },
         {
-          q: "Điểm khác biệt cốt lõi nhất về giả định tin cậy giữa Optimistic Rollup và ZK Rollup là gì?",
+          q: "Accountable Safety trong Casper FFG phát biểu điều gì (khi trọng số cố định)?",
           options: [
-            "OPRollup cần ít nhất 1 challenger trung thực trong cửa sổ W_ch; zkRollup dựa vào soundness của proof system và prover liveness.",
-            "OPRollup không cần công bố dữ liệu (DA), còn zkRollup thì cần.",
-            "zkRollup luôn rút tiền chậm hơn OPRollup.",
-            "OPRollup bắt buộc phải dùng STARK."
+            "Hai checkpoint xung đột không thể cùng finalize trừ khi >= W/3 trọng số ký phiếu slashable.",
+            "W/3 số tiền chắc chắn bị đốt cháy ngay lập tức trong mọi trường hợp.",
+            "Không kẻ nào nắm > 1/3 stake có thể tấn công.",
+            "Chỉ cần 1 validator trung thực là đủ."
           ],
           correct: 0,
-          explain: "OPRollup hoãn xác minh và dựa vào challenger phản biện fraud proof trong W_ch, còn zkRollup xác minh trước bằng validity proof nhưng cần circuit đúng và prover hoạt động."
+          explain: "Hai link >= 2W/3 giao nhau >= W/3, nên 2 checkpoint xung đột cùng finalize để lộ >= W/3 trọng số vi phạm slashing."
         },
         {
-          q: "Với Blobs (EIP-4844) trên Ethereum, vì sao các bên giám sát (watcher) cần tải hoặc lấy mẫu dữ liệu kịp thời?",
+          q: "Giải pháp Weak Subjectivity chống tấn công Long-Range Fork hoạt động thế nào?",
           options: [
-            "Vì blobs chỉ được lưu trong một cửa sổ thời gian giới hạn, không vĩnh viễn như calldata.",
-            "Vì blobs chỉ chứa chữ ký mà không chứa giao dịch.",
-            "Vì blobs luôn bị mã hóa bí mật.",
-            "Vì blobs làm mất tính tất định của máy trạng thái."
-          ],
-          correct: 0,
-          explain: "Khác với calldata lưu vĩnh viễn trên execution layer, blobs lưu trên consensus layer trong một khoảng thời gian giới hạn để tiết kiệm dung lượng và chi phí."
-        },
-        {
-          q: "Ưu điểm chính của mẫu Async Receipts so với 2PC trong giao dịch xuyên shard là gì?",
-          options: [
-            "Độ trễ luôn bằng đúng 0.",
-            "Không bao giờ commit nửa vời (nếu shard A revert trước finality thì receipt biến mất) và không bị blocking bởi coordinator.",
-            "Không cần bất kỳ root chain hay finality nào.",
-            "Tự động giải quyết tấn công Eclipse."
+            "Bắt mọi validator giữ stake vĩnh viễn.",
+            "Client mới hoặc offline quá lâu dùng một trusted checkpoint đủ gần thay vì tự đồng bộ mù từ Genesis.",
+            "Xóa lịch sử giao dịch cũ sau mỗi epoch.",
+            "Chuyển sang Proof-of-Work mỗi 100 epoch."
           ],
           correct: 1,
-          explain: "Async Receipts đơn giản, chịu reorg tốt và không bị khóa chết khi coordinator lỗi như 2PC, đổi lại không có tính nguyên tử tức thời."
+          explain: "Khóa cũ của validator đã rút stake trông vẫn hợp lệ từ Genesis; neo vào recent trusted checkpoint sẽ loại bỏ nhánh giả."
         }
       ]
     },
     {
-      id: "lecture-5",
-      shortLabel: "L5",
-      navTitle: "Ví, AA & Xác thực dApp",
-      navSub: "Lecture 5 (I-II)",
-      title: "Khóa, ví lưu ký, Smart Accounts (ERC-4337) và xác thực dApp",
-      summary: "Biết rõ ví thực sự quản lý thứ gì, cách tránh lộ cây khóa BIP-32, bẫy ngân sách trong ERC-4337, và phân biệt Connect, SIWE với Permit.",
-      source: "Lecture5-PartI và PartII (91 slides, FIT HCMUS)",
-      analogyTitle: "Ẩn dụ: Chùm chìa khóa và tài khoản có luật bảo vệ",
-      analogyText: "Tiền luôn nằm trên sổ cái Blockchain, không nằm trong app ví. Ví thường (EOA) như két sắt chìa đồng: mất chìa là mất sạch. Smart Account (ERC-4337) nâng cấp lên tài khoản lập trình được: tách địa chỉ khỏi khóa ký để đổi khóa, dùng Passkey, đặt hạn mức chi tiêu ngày và nhờ Paymaster trả gas hộ.",
+      id: "lecture-3-4",
+      shortLabel: "IV",
+      navTitle: "Part IV: Gasper & Async BFT",
+      navSub: "Lecture3-PartIV.md",
+      title: "Lecture 3 (Part IV): Hiệu năng, Gasper, Economic Finality và Async BFT",
+      summary: "Hiểu các thước đo hiệu năng đồng thuận, kiến trúc Gasper của Ethereum, định giá Accountability Bound W/3, đổi ngưỡng quorum (α1, α2) và giao thức Async BFT/DAG.",
+      source: "Lecture3-PartIV.md (17 slides, FIT HCMUS)",
+      analogyTitle: "Ẩn dụ: Lái xe nhanh mà vẫn có phanh khẩn cấp",
+      analogyText: "Gasper của Ethereum ghép hai bộ máy: LMD-GHOST giống tay lái linh hoạt chọn nhánh dẫn đầu theo tin mới nhất để mạng chạy mượt, còn Casper FFG giống phanh khóa bánh ở từng chặng checkpoint để đã chốt là không lật ngược được nữa.",
       sections: [
         {
-          heading: "Địa chỉ, chống Replay và ví HD (BIP-39 / BIP-32 / BIP-84)",
+          heading: "Các thước đo hiệu năng và kỹ thuật tối ưu",
           html: `
             <ul>
-              <li><strong>Ethereum vs Bitcoin:</strong> Địa chỉ EOA Ethereum là 20 byte cuối của <code>Keccak256(x || y)</code>, có checksum chữ hoa/thường <strong>EIP-55</strong> và <code>chain ID</code> (EIP-155). Bitcoin UTXO có thêm địa chỉ tiền thừa (<strong>change</strong>) nên khi khôi phục phải quét cả nhánh nhận lẫn nhánh change.</li>
-              <li><strong>Chống Replay và thay thế:</strong> Chữ ký hợp lệ chưa đủ: phải thỏa <code>Verify(pk, m, σ) ∧ Policy(pk, m, S)</code>. Yêu cầu thanh toán cần ký đủ <code>recipient &amp; amount</code> (cấm lấy từ caller), <code>nonce</code> (tiêu thụ nguyên tử 1 lần), <code>domain EIP-712</code> (chống cross-contract/cross-chain replay), và <code>deadline</code> (chỉ giới hạn thời gian nộp).</li>
-              <li><strong>Cây ví HD:</strong> <code>Entropy + Checksum -> BIP-39 Mnemonic (12/24 từ) --(+ Passphrase, PBKDF2)--> 64-byte Seed --(BIP-32)--> Khóa con</code>. Nhớ phân biệt: checksum không mã hóa; gõ sai passphrase mở ra ví hợp lệ khác; PIN chỉ bảo vệ máy cục bộ.</li>
-              <li><strong>Lỗ hổng lộ <code>xpub</code> + 1 khóa con non-hardened:</strong> Vì <code>xpub</code> chứa <code>(K_p, c_p)</code>, kẻ xấu tính được <code>δ_i</code> rồi suy ngược <strong><code>k_p = k_i - δ_i (mod n)</code></strong>, chiếm trọn mọi khóa anh em và tương lai của nhánh đó! Dẫn xuất <strong>hardened (<code>'</code>)</strong> đưa <code>k_p</code> vào HMAC để chặn đường rò rỉ này.</li>
-              <li><strong>Khôi phục &amp; Gap Limit:</strong> Phải khớp đủ Seed (+ passphrase), Path (<code>BIP-44</code> P2PKH khác <code>BIP-84</code> P2WPKH), Script/Descriptor (<strong>BIP-380</strong>) và quét vượt <strong>gap limit</strong> (mặc định thường là 20 địa chỉ trống liên tiếp).</li>
+              <li><strong>Finality latency:</strong> Thời gian từ lúc đề xuất block đến khi block được chốt (finalized).</li>
+              <li><strong>Throughput:</strong> Số giao dịch (hoặc byte) được chốt mỗi giây.</li>
+              <li><strong>Communication:</strong> Lưu lượng vote, kích thước certificate và truyền tải block (<em>lưu ý: gom chữ ký vote aggregation không rút ngắn thời gian truyền block lớn!</em>).</li>
+              <li><strong>Optimistic responsiveness:</strong> Sau GST, tốc độ bám độ trễ mạng thực thay vì cận trên <code>Δ</code>.</li>
+              <li><strong>Pipelining:</strong> Tăng thông lượng ổn định nhưng <strong>không tự giảm finality latency</strong> của từng block riêng lẻ.</li>
             </ul>
-          `
-        },
-        {
-          heading: "Lưu ký (Custody): Ví cứng, Approve và kiểm soát chia sẻ",
-          html: `
-            <ul>
-              <li><strong>Ranh giới tin cậy ví cứng:</strong> Ví cứng phải tự parse và hiển thị trường quyết định hiệu ứng. Ký mù (blind-signing) khiến bạn không kiểm chứng được lệnh.</li>
-              <li><strong>Mất tiền không cần trộm khóa:</strong> Ký nhầm <code>approve(Mallory, 1000)</code> cho phép kẻ xấu gọi <code>transferFrom</code> rút sạch. Gỡ app ví hay khôi phục seed <strong>không</strong> xóa được allowance: bắt buộc gọi <code>revoke</code> on-chain.</li>
-              <li><strong>4 cơ chế thực thi chính sách:</strong> <em>On-chain Multisig</em> (chuỗi tự chặn dưới ngưỡng), <em>Threshold Signing / MPC</em> (không ghép khóa đầy đủ, chuỗi chỉ thấy 1 chữ ký thường; Schnorr khác ECDSA), <em>Split Backup</em> (ghép xong có toàn quyền), và <em>Wallet UI Limit</em> (yếu, dễ bị bypass).</li>
-              <li><strong>Độc lập miền lỗi:</strong> Chính sách 2-of-3 chỉ mạnh bằng đường yếu nhất. Nếu backup nằm chung 1 admin cloud hoặc có <em>emergency admin</em> đổi signer không cần quorum thì ngưỡng 2-of-3 vô tác dụng.</li>
-            </ul>
-          `
-        },
-        {
-          heading: "Smart Accounts, ERC-4337 và bẫy V1, V2, E1, E2",
-          html: `
-            <p><strong>EIP-7702</strong> cho phép EOA ủy quyền code (nhưng khóa EOA gốc vẫn còn quyền lực!). <strong>ERC-1271</strong> (<code>isValidSignature</code>) giúp dịch vụ off-chain xác minh chữ ký contract account. Trong <strong>ERC-4337</strong>, luồng đi là: <code>Wallet -> UserOp -> Bundler -> EntryPoint -> (Paymaster) -> Smart Account -> Target</code>.</p>
-            <div class="callout-warn"><strong>Thứ tự bắt buộc trong EntryPoint:</strong> Validation toàn bundle chạy trước Execution (<strong><code>V1, V2, E1, E2</code></strong>). Một giao dịch ngoài báo <code>included</code> không có nghĩa <code>UserOp</code> thành công (nếu <em>Execution reverts</em> thì vẫn mất gas và tiêu thụ nonce). <strong>Paymaster</strong> chỉ đổi người trả gas và phải tự giới hạn tổng ngân sách + eligibility.</div>
-            <ul>
-              <li><strong>Session key an toàn:</strong> Phải khóa chặt contract + method + đối số (tránh allowlist quá rộng gọi được <code>approve</code>), đặt ngân sách tích lũy, thời hạn và cấm quyền quản trị. Cập nhật <code>spent</code> ngay ở pha Execution <strong>trước</strong> khi gọi token ngoài để chặn bẫy <code>V1, V2, E1, E2</code>.</li>
-              <li><strong>Recovery &amp; Upgrade:</strong> Delay 48h không chặn được guardian cấu kết hay kẻ trộm khóa rút tiền trước khi hết delay. Quyền nâng cấp mã account vượt mặt mọi hạn mức nên phải bảo vệ ngang spending và recovery.</li>
-            </ul>
-          `
-        },
-        {
-          heading: "Xác thực dApp: Connect, SIWE, Permit, Passkeys và sau Recovery",
-          html: `
             <div class="table-wrap">
               <table class="data-table">
-                <caption>Ba hành động khác hẳn nhau trên dApp</caption>
+                <caption>Lợi ích và đánh đổi của 4 cơ chế tăng tốc đồng thuận</caption>
                 <thead>
-                  <tr>
-                    <th scope="col">Hành động</th>
-                    <th scope="col">Thực chất làm gì</th>
-                    <th scope="col">Cảnh báo sống còn</th>
-                  </tr>
+                  <tr><th scope="col">Cơ chế</th><th scope="col">Lợi ích điển hình</th><th scope="col">Chi phí / Điều kiện</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Connect wallet</th><td>Cho phép dApp đọc địa chỉ và gửi yêu cầu.</td><td>Đổi ví/mạng (EIP-1193) phải hủy ngay state cũ.</td></tr>
-                  <tr><th scope="row">Sign in (SIWE, ERC-4361)</th><td>Ký <code>ERC-191</code> mở session đăng nhập server.</td><td>Chuyển <code>nonce</code> từ <code>pending -> consumed</code> nguyên tử để chống race condition.</td></tr>
-                  <tr><th scope="row">Approve / ERC-2612 Permit</th><td>Cấp allowance on-chain (Permit ký <code>EIP-712</code> không tốn gas).</td><td><strong><code>deadline</code> của Permit chỉ giới hạn lúc nộp, không tự làm hết hạn allowance!</strong></td></tr>
+                  <tr><th scope="row">Signature aggregation</th><td>Giảm kích thước payload của QC.</td><td>Chi phí thu thập và xác minh các shares.</td></tr>
+                  <tr><th scope="row">Pipelined certification</th><td>Tăng throughput ở trạng thái ổn định.</td><td>Block vẫn chờ qua nhiều block sau trước khi commit.</td></tr>
+                  <tr><th scope="row">Sampled committees</th><td>Ít cử tri bỏ phiếu hơn mỗi quyết định.</td><td>Sai số lấy mẫu và rủi ro ủy ban bị chiếm đa số Byzantine.</td></tr>
+                  <tr><th scope="row">Faster leader rotation</th><td>Giảm thời gian kẹt với proposer lỗi.</td><td>Chi phí đồng bộ view và lưu lượng timeout.</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>Passkeys (WebAuthn):</strong> Dùng <code>UserOp hash</code> làm challenge, kiểm <code>RP ID hash / origin</code>, cờ UP/UV và chữ ký <strong>P-256 ECDSA</strong> (khác <code>secp256k1</code>). Passkey đồng bộ đám mây trên 2 máy vẫn phụ thuộc chung 1 tài khoản cloud.</p>
-            <div class="callout-ok"><strong>Kiểm kê sau khi Recovery đổi owner:</strong> Chỉ có <em>owner credential cũ</em> tự động vô hiệu. Ba thứ vẫn sống nếu không thu hồi riêng là <strong>Session key</strong> (phải revoke/tăng policy version), <strong>Token allowance</strong> (gọi revoke on-chain), và <strong>Web session</strong> (server đăng xuất/revalidate).</div>
+          `
+        },
+        {
+          heading: "Kiến trúc Gasper của Ethereum và so sánh 4 họ giao thức",
+          html: `
+            <p><strong>Gasper = LMD-GHOST + Casper FFG:</strong></p>
+            <ul>
+              <li><strong>LMD-GHOST</strong> chọn chain head dựa trên các attestation mới nhất của validator; proposer mở rộng trên head hợp lệ đó.</li>
+              <li><strong>Casper FFG</strong> dùng supermajority checkpoint votes để justify và finalize checkpoint.</li>
+              <li><strong>LMD-GHOST bắt buộc loại trừ</strong> mọi nhánh xung đột với checkpoint đã finalized.</li>
+              <li>Vòng đời giả định cho client: <code>Fork Choice -> Checkpoint Finality -> Slashing Evidence -> Weak Subjectivity</code>.</li>
+            </ul>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>So sánh bằng chứng commit và phục hồi leader của 4 giao thức</caption>
+                <thead>
+                  <tr><th scope="col">Giao thức</th><th scope="col">Bằng chứng Commit</th><th scope="col">Phục hồi / Đề xuất tiếp</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">PBFT</th><td>Prepare và Commit quorums</td><td>Prepared certificates trong <code>View-Change</code></td></tr>
+                  <tr><th scope="row">Tendermint</th><td>Precommit quorum tại 1 <code>(height, round)</code></td><td>Round mới; lock và <code>PoLC</code></td></tr>
+                  <tr><th scope="row">Chained HotStuff</th><td>3-chain liên tiếp có QC</td><td><code>highQC</code> cao nhất + kiểm lock cục bộ (linear view change)</td></tr>
+                  <tr><th scope="row">Gasper (Ethereum)</th><td>Liên kết checkpoint của Casper FFG</td><td>Fork-choice LMD-GHOST và attestations</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          heading: "Economic Finality, Validator Churn và thay đổi ngưỡng quorum",
+          html: `
+            <p>Trong Casper FFG (trọng số cố định), chốt 2 checkpoint xung đột kéo theo <code>W_slashable &gt;= W/3</code>. <strong>Ví dụ định giá:</strong> nếu <code>W = 10^6 ETH</code> và giá <code>2.000 USD/ETH</code>, trọng số tối thiểu bị slashable là <code>333.333,3 ETH</code>, tương đương giá trị danh nghĩa xấp xỉ <strong>667 triệu USD</strong>.</p>
+            <div class="callout-warn"><strong>Phân biệt quan trọng:</strong> <code>W/3</code> trọng số <em>slashable</em> khác <code>W/3</code> stake <em>thực tế bị đốt (burned)</em>. Tổn thất thực còn tùy quy tắc phạt, phần stake còn nằm trong cửa sổ rút/slashing và bằng chứng có lên chuỗi hay không.</div>
+            <p><strong>Validator churn:</strong> Khi validator ra/vào hoặc đổi số dư, cần quy tắc chuyển tiếp trọng số mà vẫn bảo toàn lịch sử đã chốt; client mới hoặc offline lâu dùng weak-subjectivity checkpoint.</p>
+            <div class="formula-strip">Hai ngưỡng α1, α2 (cùng snapshot): w(Q1 ∩ Q2) &gt;= (α1 + α2 - 1)W   =>   an toàn khi α1 + α2 &gt; 1 + β</div>
+            <p>Phải kiểm tra điều kiện <code>α1 + α2 &gt; 1 + β</code> cho mọi cặp certificate có thể xung đột.</p>
+          `
+        },
+        {
+          heading: "Asynchronous BFT và đồ thị DAG",
+          html: `
+            <p>Trong mô hình <strong>bất đồng bộ (Asynchronous BFT)</strong>, thông điệp cuối cùng sẽ đến nhưng <strong>không có cận trên thời gian trễ Δ</strong>. Giao thức ngẫu nhiên hóa (randomized) giúp đạt kết thúc (termination) bất chấp định lý bất khả thi <strong>FLP</strong>.</p>
+            <ul>
+              <li><strong>HoneyBadgerBFT:</strong> Đồng thuận bất đồng bộ + <em>threshold encryption</em> để ẩn batch giao dịch cho đến khi chốt thứ tự.</li>
+              <li><strong>Narwhal / Tusk / Bullshark:</strong> <em>Narwhal</em> tách rời lan truyền dữ liệu khỏi đồng thuận; <em>Tusk</em> và <em>Bullshark</em> sắp thứ tự bất đồng bộ trên đồ thị <strong>DAG</strong> (Bullshark tận dụng fast path khi mạng ổn định).</li>
+              <li><strong>Jolteon:</strong> Giao thức đồng bộ từng phần (partially synchronous) giảm độ trễ.</li>
+            </ul>
           `
         }
       ],
       lab: {
-        id: "lab-aa-bip",
-        title: "Thực hành: Bẫy ERC-4337 (V1, V2, E1, E2) và phạm vi lộ khóa BIP-84",
-        desc: "Chạy từng bước 2 UserOp cùng xin 80/100 để thấy lỗi kiểm tra ở pha Validation, hoặc chuyển tab kiểm tra vùng khóa bị lộ bởi biên hardened."
+        id: "lab-gasper-thresholds",
+        title: "Thực hành: Định giá Accountability Bound và đổi ngưỡng (α1, α2)",
+        desc: "Tính giá trị danh nghĩa W/3 slashable theo quy mô stake và kiểm tra hai ngưỡng quorum α1, α2 có giao trung thực không."
       },
       quiz: [
         {
-          q: "Kẻ tấn công lấy được xpub của nhánh m/84'/0'/0' và khóa bí mật con m/84'/0'/0'/0/17. Phạm vi bị lộ là gì?",
+          q: "Pipelining trong đồng thuận giúp cải thiện thước đo nào?",
           options: [
-            "Chỉ duy nhất địa chỉ số 17 bị lộ.",
-            "Toàn bộ Account 0' bị lộ (kể cả nhánh change và địa chỉ tương lai), nhưng Account 1' vẫn an toàn nhờ biên hardened.",
-            "Toàn bộ mọi account từ 0' đến 100' đều bị lộ.",
-            "Không sao cả nếu bạn bấm xóa file chứa khóa 17 trên máy tính."
+            "Giảm finality latency của từng block về 0.",
+            "Tăng thông lượng (throughput) ở trạng thái ổn định, nhưng mỗi block vẫn phải chờ đủ các bước commit riêng.",
+            "Giảm số validator xuống 1.",
+            "Loại bỏ nhu cầu truyền tải block."
           ],
           correct: 1,
-          explain: "Từ xpub (chứa chain code c_p) và 1 khóa con non-hardened, kẻ xấu tính ngược k_p = k_i - δ_i (mod n) lên tới nút account 0', nhưng bị chặn tại biên hardened nên không sang được 1'."
+          explain: "Pipelining chồng lấp các pha chứng nhận trên nhiều block giúp tăng throughput nhưng không tự rút ngắn độ trễ chốt của từng block lẻ."
         },
         {
-          q: "Khi khôi phục ví Bitcoin gặp tình huống giao dịch nằm ở index 27 nhưng các index 6 đến 26 đều trống, chuyện gì dễ xảy ra?",
+          q: "Kỹ thuật gom chữ ký (signature aggregation / vote aggregation) KHÔNG giúp ích trực tiếp cho điều gì?",
           options: [
-            "Checksum của 12 từ sẽ báo lỗi sai.",
-            "Trình quét gặp gap limit mặc định 20 địa chỉ trống liên tiếp sẽ dừng ở 25 và bỏ sót tiền ở index 27.",
-            "Ví sẽ tự động chuyển tiền sang BIP-44.",
-            "Địa chỉ index 27 bị hết hạn vĩnh viễn."
+            "Giảm kích thước payload của QC.",
+            "Rút ngắn thời gian truyền dữ liệu của một block lớn.",
+            "Giảm băng thông chứng nhận phiếu.",
+            "Làm gọn bằng chứng quorum."
           ],
           correct: 1,
-          explain: "Gap limit mặc định dừng sau 20 địa chỉ trống liên tiếp (6..25), làm ví bỏ sót giao dịch ở index 27 nếu không tăng phạm vi quét."
+          explain: "Vote aggregation chỉ nén các phiếu bầu/QC, không làm nhỏ kích thước giao dịch hay block."
         },
         {
-          q: "Trong ERC-4337, giả sử hạn mức ngày là 100 và hai UserOp cùng xin 80. Vì sao kiểm tra spent + amount <= 100 chỉ ở pha Validation lại bị vỡ trần thành 160?",
+          q: "Trong Gasper của Ethereum, LMD-GHOST phải tuân thủ ràng buộc gì từ Casper FFG?",
           options: [
-            "Vì Bundler có thể sửa trực tiếp chữ ký.",
-            "Vì EntryPoint chạy cả hai bước Validation trước Execution (V1, V2, E1, E2) nên cả V1 và V2 đều thấy spent = 0.",
-            "Vì Paymaster luôn cộng thêm 80 vào hạn mức.",
-            "Vì nonce bị dùng lại hai lần."
+            "Bỏ qua mọi checkpoint đã finalize.",
+            "Loại trừ mọi nhánh xung đột với checkpoint đã finalized.",
+            "Chỉ chọn nhánh ngắn nhất.",
+            "Chỉ chạy khi có PoW."
           ],
           correct: 1,
-          explain: "Thứ tự bắt buộc là V1, V2, E1, E2. Cần kiểm tra lại policy và cập nhật spent ngay trong pha Execution trước khi gọi hợp đồng token ngoài."
+          explain: "LMD-GHOST chọn head theo attestation mới nhất nhưng tuyệt đối không được chọn nhánh ngược với checkpoint đã finalized bởi Casper FFG."
         },
         {
-          q: "Điều nào đúng về trường deadline của chữ ký ERC-2612 Permit (không tốn gas)?",
+          q: "Với W = 10^6 ETH, giá 2.000 USD/ETH, giá trị danh nghĩa tối thiểu của trọng số slashable khi chốt 2 checkpoint xung đột là bao nhiêu?",
+          options: ["Khoảng 200 triệu USD.", "Khoảng 667 triệu USD.", "2 tỷ USD.", "0 USD."],
+          correct: 1,
+          explain: "(10^6 / 3) × 2.000 ≈ 666.67 triệu USD (lưu ý đây là trọng số slashable, khác tiền thực tế bị đốt)."
+        },
+        {
+          q: "Nếu β = 0.25 và α1 = 0.70, ngưỡng α2 tối thiểu cần chọn (để α1 + α2 > 1 + β) là?",
+          options: ["Lớn hơn 0.30.", "Lớn hơn 0.55.", "Lớn hơn 0.80.", "Lớn hơn 0.95."],
+          correct: 1,
+          explain: "Cần α2 > 1 + β - α1 = 1 + 0.25 - 0.70 = 0.55."
+        },
+        {
+          q: "Nhóm giao thức Narwhal / Tusk / Bullshark giải quyết bài toán gì?",
           options: [
-            "Hết deadline thì token allowance đã cấp tự động biến mất.",
-            "Deadline chỉ giới hạn thời điểm nộp permit lên chuỗi; sau khi nộp thành công, allowance vẫn tồn tại cho đến khi dùng hết hoặc revoke.",
-            "Permit không tốn gas nên không thể làm mất token.",
-            "Chỉ cần ngắt kết nối ví khỏi dApp là permit vô hiệu."
+            "Thay thế hoàn toàn hàm băm.",
+            "Tách rời lan truyền dữ liệu (Narwhal) khỏi sắp thứ tự đồng thuận bất đồng bộ trên đồ thị DAG (Tusk/Bullshark).",
+            "Chống lộ xpub trong ví HD.",
+            "Chuyển tiền cross-chain bằng HTLC."
           ],
           correct: 1,
-          explain: "Deadline chỉ chặn nộp giao dịch permit trễ. Allowance đã ghi on-chain không tự hết hạn theo deadline."
-        },
-        {
-          q: "Sau khi người dùng thực hiện recovery để đổi owner trên Smart Account, quyền nào sau đây TỰ ĐỘNG mất hiệu lực?",
-          options: [
-            "Cả session key, token allowance và web session.",
-            "Chỉ duy nhất owner credential cũ.",
-            "Chỉ token allowance trên hợp đồng token T.",
-            "Không quyền nào mất cả."
-          ],
-          correct: 1,
-          explain: "Đổi owner chỉ thay thế owner credential cũ. Session key, token allowance và web session trên backend vẫn sống nếu không thu hồi riêng."
-        },
-        {
-          q: "Thuật toán chữ ký chuẩn nào thường dùng cho Passkeys (WebAuthn) trong Smart Account?",
-          options: [
-            "secp256k1 giống hệt EOA Ethereum.",
-            "P-256 ECDSA (ES256).",
-            "Chỉ dùng hàm băm SHA-256 không có khóa bí mật.",
-            "Chỉ dùng mã OTP SMS."
-          ],
-          correct: 1,
-          explain: "WebAuthn/Passkeys dùng ES256 (P-256 ECDSA), khác đường cong secp256k1 của tài khoản EOA Ethereum, và gắn UserOp hash làm challenge."
-        }
-      ]
-    },
-    {
-      id: "fair-exchange",
-      shortLabel: "FE",
-      navTitle: "Fair Exchange & HTLC",
-      navSub: "FairExchange",
-      title: "Trao đổi công bằng (Fair Exchange) và hoán đổi nguyên tử",
-      summary: "Giải bài toán hai người lạ trao đổi không cần tin nhau qua HTLC xuyên chuỗi, hiểu bẫy T_A > T_B, Publication khác Settlement, và bán file số bằng ZKCP vs FairSwap.",
-      source: "FairExchange.md (39 slides, FIT HCMUS)",
-      analogyTitle: "Ẩn dụ: Hai người lạ trao đổi qua khe cửa",
-      analogyText: "An có 1 BTC, Bình có 10 ETH. Không ai muốn gửi trước vì sợ đối phương cầm đồ chạy mất. Trong mô hình 2 bên gửi tin thuần túy, luôn có khoảnh khắc một người nhận được trước và có thể tắt máy biến mất (Last-Message Problem). Blockchain và HTLC đóng vai trò két khóa tự động để chỉ xảy ra 2 kết cục: cả hai đều có đồ, hoặc cả hai cùng an toàn rút về.",
-      sections: [
-        {
-          heading: "Ba thuộc tính bảo mật và Last-Message Problem",
-          html: `
-            <ul>
-              <li><strong>Correctness:</strong> Hai bên trung thực với vật phẩm hợp lệ thì trao đổi thành công.</li>
-              <li><strong>Fairness:</strong> Nếu kẻ gian lấy được đồ của người trung thực, người trung thực vẫn lấy được đồ đã thỏa thuận mà không cần kẻ gian hợp tác thêm.</li>
-              <li><strong>Timeliness:</strong> Người trung thực kết thúc trong thời gian hữu hạn, không bị giam vô thời hạn.</li>
-              <li><strong>Định lý Pagnia-Gärtner (Last-Message Problem):</strong> Trong giao thức 2 bên thuần túy không thể đạt strong fair exchange tổng quát nếu thiếu giả định bổ sung hoặc bên thứ ba tin cậy (TTP). Lưu ý: <strong>Commitment và ZKP chỉ chứng minh vật phẩm hợp lệ, không tự đảm bảo bạn lấy được vật phẩm!</strong></li>
-            </ul>
-            <p>Trên <strong>cùng 1 chuỗi</strong>, ta gói cả hai lệnh chuyển vào 1 giao dịch nguyên tử (thành công cùng nhau hoặc revert toàn bộ, dù phí vẫn có thể bị trừ). Xuyên <strong>hai chuỗi độc lập</strong> không chia sẻ trạng thái nên phải dùng <strong>HTLC</strong>.</p>
-          `
-        },
-        {
-          heading: "HTLC xuyên chuỗi và quy tắc sống còn T_A > T_B",
-          html: `
-            <p>Hợp đồng <strong>HTLC(A, B, v, h, T)</strong> dùng hai ổ khóa: <strong>Hashlock</strong> (nộp đúng bí mật <code>s</code> thỏa <code>H(s) = h</code> mới rút được) và <strong>Timelock</strong> (sau hạn <code>T</code>, người gửi chủ động gửi giao dịch <code>refund()</code> để lấy lại; lưu ý trên Bitcoin refund mở thêm đường chi tiêu cạnh tranh chứ không vô hiệu đường claim).</p>
-            <div class="formula-strip">1. Alice khóa 1 BTC (h, T_A)  ->  2. Bob khóa 10 ETH (h, T_B)  ->  3. Alice claim ETH (lộ s)  ->  4. Bob claim BTC bằng s trước T_A</div>
-            <ul>
-              <li><strong>Tấn công deadline bằng nhau (<code>T_A = T_B = T</code>):</strong> Alice đợi sát hạn <code>T</code> mới lấy ETH, Bob không kịp chốt BTC trước <code>T</code>, rồi Alice gọi refund lấy lại BTC: Alice ăn cả hai!</li>
-              <li><strong>Chọn biên an toàn:</strong> Nếu Bob cần tối đa <code>3h</code> để quan sát <code>s</code> và chốt BTC, chọn <code>T_A = 12h, T_B = 10h</code> (chênh 2h) là không đủ. Cần <code>T_A &gt; 13h</code> cộng biên an toàn.</li>
-            </ul>
-            <div class="callout-warn"><strong>Hai bẫy thực tế:</strong> (1) <strong>Publication ≠ Settlement:</strong> Khi Alice broadcast <code>claim(s)</code> lên mempool, <code>s</code> đã lộ công khai dù giao dịch ETH có thể thất bại hoặc bị reorg. (2) <strong>Free Option:</strong> Alice nắm quyền chọn miễn phí theo biến động tỷ giá (không mất vốn gốc không có nghĩa là không chịu thiệt hại kinh tế và phí).</div>
-          `
-        },
-        {
-          heading: "Bán dữ liệu số off-chain: ZKCP vs FairSwap",
-          html: `
-            <p>HTLC thuần bị lỗi <strong>Wrong File Attack</strong> khi bán file số: Alice mã hóa file rác <code>m'</code> (không thỏa vị từ <code>V(m) = 1</code>) thành <code>c = Enc_k(m')</code> rồi lộ đúng khóa <code>k</code> khớp <code>H(k) = h</code> để lấy tiền. Hợp đồng chỉ kiểm <code>H(k) = h</code> chứ không đọc ruột file!</p>
-            <div class="table-wrap">
-              <table class="data-table">
-                <caption>So sánh ZKCP và FairSwap khi bán dữ liệu số</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Tiêu chí</th>
-                    <th scope="col">ZKCP</th>
-                    <th scope="col">FairSwap</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">Thời điểm kiểm tra</th><td><strong>Trước khi</strong> người mua khóa tiền.</td><td><strong>Sau khi</strong> người bán tiết lộ khóa <code>k</code>.</td></tr>
-                  <tr><th scope="row">Bằng chứng chính</th><td>Validity proof (ZKP) chứng minh tồn tại <code>(m, k)</code> hợp lệ.</td><td>Compact fraud proof (Merkle proof mở <strong>đúng 1 cổng logic sai</strong>).</td></tr>
-                  <tr><th scope="row">Chi phí / Đánh đổi</th><td>Chi phí sinh bằng chứng ZKP cao.</td><td>Độ trễ challenge window và phải giám sát nộp khiếu nại kịp.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p><strong>Ví dụ Local Fraud Proof trong FairSwap:</strong> Mạch <code>V</code> có 1 cổng <code>AND</code> bị tính sai với <code>a = 1, b = 0, z = 1</code>. Bob chỉ cần nộp 3 giá trị mã hóa kèm Merkle proof đối chiếu root: hợp đồng giải mã, tính lại đúng 1 cổng <code>AND</code> đó và hoàn tiền cho Bob! Lưu ý chung: vị từ <code>V(m)</code> phải tính toán được, khóa công khai có thể bị bên thứ ba giữ <code>c</code> giải mã, và không tự giải quyết giao hàng vật lý.</p>
-          `
-        }
-      ],
-      lab: {
-        id: "lab-htlc-time",
-        title: "Thực hành: Mô phỏng dòng thời gian HTLC (T_A vs T_B)",
-        desc: "Thử các mức chênh lệch thời hạn T_A - T_B và thời gian phản ứng của Bob để thấy khi nào Alice lừa ăn cả BTC lẫn ETH, khi nào an toàn."
-      },
-      quiz: [
-        {
-          q: "Last-Message Problem (Pagnia-Gärtner) chứng minh điều gì?",
-          options: [
-            "Chữ ký số không bảo vệ được mật khẩu.",
-            "Không có giao thức strong fair exchange tổng quát chỉ giữa 2 bên nếu thiếu giả định bổ sung hoặc TTP.",
-            "Bitcoin không thể tạo mã băm.",
-            "Luôn cần ít nhất 4 blockchain khác nhau để hoán đổi."
-          ],
-          correct: 1,
-          explain: "Ở thời điểm bên đầu tiên nhận được vật phẩm của bên kia, nó luôn có thể dừng gửi thông điệp cuối. Vì vậy cần giả định bổ sung hoặc trung gian/smart contract."
-        },
-        {
-          q: "Bob cần tối đa 3 giờ để quan sát bí mật s và chốt giao dịch claim BTC. Nếu T_B = 10 giờ, lựa chọn T_A nào dưới đây là KHÔNG an toàn?",
-          options: [
-            "T_A = 12 giờ.",
-            "T_A = 16 giờ.",
-            "T_A = 18 giờ.",
-            "T_A = 20 giờ."
-          ],
-          correct: 0,
-          explain: "Chênh lệch T_A - T_B = 12 - 10 = 2 giờ, nhỏ hơn thời gian 3 giờ Bob cần. Bắt buộc T_A > 13 giờ kèm biên an toàn."
-        },
-        {
-          q: "Vì sao nguyên tắc 'Publication ≠ Settlement' là rủi ro nguy hiểm trong HTLC thực tế?",
-          options: [
-            "Vì mempool tự động hoàn trả phí giao dịch.",
-            "Vì khi Alice broadcast claim(s), bí mật s đã lộ công khai dù giao dịch ETH có thể thất bại hoặc bị reorg, giúp Bob lấy được BTC.",
-            "Vì hashlock không dùng được trên Ethereum.",
-            "Vì refund luôn tự chạy trước hạn T."
-          ],
-          correct: 1,
-          explain: "Một khi s xuất hiện trên mempool, Bob có thể lấy ngay để claim BTC, ngay cả khi giao dịch lấy ETH của Alice chưa chốt hoặc bị hủy."
-        },
-        {
-          q: "Quyền chọn miễn phí (Free option) trong HTLC nghĩa là gì?",
-          options: [
-            "Không tốn phí gas khi triển khai hợp đồng.",
-            "Sau khi cả hai khóa tiền, người giữ bí mật s có quyền chốt nếu tỷ giá có lợi hoặc bỏ mặc chờ refund nếu bất lợi, trong khi vốn đối phương bị giam.",
-            "Bob có thể hủy giao dịch BTC bất kỳ lúc nào trước T_A.",
-            "Người mua được tặng file miễn phí."
-          ],
-          correct: 1,
-          explain: "Dù không mất vốn gốc, bên không giữ s chịu thiệt hại kinh tế do bị khóa thanh khoản và biến động tỷ giá."
-        },
-        {
-          q: "Vì sao HTLC thuần thất bại khi dùng để bán một file dữ liệu số off-chain?",
-          options: [
-            "Vì Bitcoin không cho phép tạo timelock.",
-            "Vì Alice có thể mã hóa một file rác rồi lộ đúng khóa k thỏa H(k) = h; hợp đồng không kiểm tra nội dung bản mã (Wrong File Attack).",
-            "Vì file số không thể băm bằng hàm hash.",
-            "Vì không ai biết địa chỉ của Bob."
-          ],
-          correct: 1,
-          explain: "Hợp đồng chỉ kiểm tra H(k) = h chứ không biết bản mã có chứa file hợp lệ thỏa V(m) = 1 hay không."
-        },
-        {
-          q: "Điểm khác biệt chính giữa ZKCP và FairSwap là gì?",
-          options: [
-            "ZKCP kiểm tra trước khi khóa tiền bằng validity proof (ZKP); FairSwap kiểm tra sau khi lộ khóa bằng compact fraud proof mở 1 cổng logic sai.",
-            "ZKCP không cần hàm mã hóa; FairSwap không cần blockchain.",
-            "FairSwap nặng chi phí sinh proof ZKP hơn ZKCP.",
-            "Cả hai đều giải quyết trọn vẹn việc giao hàng vật lý."
-          ],
-          correct: 0,
-          explain: "ZKCP chứng minh đúng từ trước (tốn chi phí prove), còn FairSwap dùng Merkle fraud proof nhỏ gọn khiếu nại sau khi giải mã (tốn thời gian challenge window)."
+          explain: "Narwhal đảm bảo lan truyền dữ liệu cao thông lượng; Tusk và Bullshark sắp thứ tự trên DAG để vượt FLP."
         }
       ]
     }
   ],
-  formulas: [
-    { topic: "Đua block (Poisson)", formula: "Pr = 1 - e^(-d / T)", note: "Xác suất minh họa có block khác trong độ trễ lan truyền d." },
-    { topic: "BFT cổ điển", formula: "n >= 3f + 1,  q = 2f + 1", note: "Chịu tối đa f lỗi Byzantine; giao hai quorum >= f + 1 nút." },
-    { topic: "PoS trọng số cố định", formula: "2α - 1 > β", note: "Ví dụ ngưỡng α = 2/3 an toàn khi đối nghịch β < 1/3." },
-    { topic: "PoS hai ngưỡng khác nhau", formula: "α1 + α2 > 1 + β", note: "Kiểm tra cho mọi cặp chứng nhận có thể xung đột." },
-    { topic: "Casper FFG Accountability", formula: "W_slashable >= W / 3", note: "Trọng số vi phạm tối thiểu (khác số tiền thực bị đốt)." },
-    { topic: "EIP-1559 Base fee", formula: "max delta = ±12.5% / block", note: "Base fee tự chỉnh và thường bị đốt; tip trả cho proposer." },
-    { topic: "Định luật Amdahl", formula: "S(k) = 1 / (ρ + (1 - ρ) / k)", note: "Giới hạn tăng tốc song song theo tỷ lệ xung đột ρ." },
-    { topic: "Hotspot contention", formula: "Pr[collision] = Σ π(x)^2", note: "Độ lệch khóa nóng làm tăng vọt xác suất đụng độ." },
-    { topic: "Chi phí abort OCC", formula: "M = 1 + a · c_r", note: "Tốc độ hiệu dụng xấp xỉ S(k) / M." },
-    { topic: "Timeline OPRollup", formula: "T_post + T_L1final + W_ch", note: "Rút L2 -> L1 chậm vì cửa sổ tranh chấp W_ch." },
-    { topic: "Timeline zkRollup", formula: "T_prove + T_post + T_L1final", note: "Rút nhanh sau khi verify proof và chốt L1." },
-    { topic: "Số mẫu DAS", formula: "s >= ceil((λ · ln 2) / -ln(1 - f))", note: "Xác suất bỏ sót vùng dữ liệu bị giấu <= 2^(-λ)." },
-    { topic: "Lỗ hổng BIP-32 xpub", formula: "k_p = k_i - δ_i (mod n)", note: "Lộ xpub + 1 khóa con non-hardened = lộ khóa cha." },
-    { topic: "HTLC Atomic Swap", formula: "T_A > T_B + Δ_Bob + margin", note: "Bob cần đủ thời gian quan sát s và chốt BTC." }
-  ],
-  flashcards: [
-    { lesson: "L1", term: "State Machine Replication", def: "Mô hình hóa sổ cái như log giao dịch có thứ tự: cùng trạng thái đầu + cùng thứ tự + thực thi tất định = cùng trạng thái cuối." },
-    { lesson: "L1", term: "Safety", def: "Các nút trung thực không bao giờ chốt (finalize) hai lịch sử xung đột nhau." },
-    { lesson: "L1", term: "Liveness", def: "Hệ thống tiếp tục tiến triển, tạo block mới và xử lý giao dịch dưới giả định mạng đã nêu." },
-    { lesson: "L1", term: "Merkle Inclusion Proof", def: "Bằng chứng kích thước O(log N) chứng minh 1 phần tử có mặt trong một Merkle root đã xác thực (không tự chứng minh hợp lệ hay finality)." },
-    { lesson: "L1", term: "EUF-CMA", def: "Chuẩn bảo mật của chữ ký số: không thể giả mạo chữ ký cho thông điệp mới dù xem nhiều chữ ký hợp lệ khác." },
-    { lesson: "L2", term: "Compact Blocks", def: "Tái tạo block từ giao dịch có sẵn trong mempool cục bộ; thiếu giao dịch nào mới xin bổ sung (fallback fetch)." },
-    { lesson: "L2", term: "Eclipse Attack", def: "Tấn công chiếm đa số kết nối của một nút để cô lập, làm trễ hoặc giấu block." },
-    { lesson: "L2", term: "Sybil Attack", def: "Một tác nhân tạo hàng loạt danh tính rẻ tiền giả làm nhiều peer. Trọng số đồng thuận không bao giờ tính theo số peer." },
-    { lesson: "L2", term: "Common Prefix", def: "Sau khi bỏ đủ số block mới nhất ở ngọn, chuỗi của các nút trung thực trùng khớp với xác suất cao." },
-    { lesson: "L3", term: "Partial Synchrony & GST", def: "Trước GST mạng trễ tùy ý; sau GST mọi tin giữa nút trung thực đến nơi trong giới hạn Δ." },
-    { lesson: "L3", term: "Quorum Certificate (QC)", def: "Tập chữ ký của ít nhất q validator phân biệt bầu cho cùng một block trong cùng vòng và cùng pha." },
-    { lesson: "L3", term: "PoLC (Tendermint)", def: "Proof of Lock Change: 2f + 1 phiếu prevote giúp validator khóa hoặc mở khóa đề xuất." },
-    { lesson: "L3", term: "3-Chain Commit", def: "Trong Chained HotStuff, ba block liên tiếp có QC kích hoạt khi xử lý B3 kèm QC(B2) sẽ chốt block B0." },
-    { lesson: "L3", term: "Double / Surround Vote", def: "Hai điều kiện slashing trong Casper FFG: cùng target epoch (double) hoặc khoảng phiếu này bao trọn khoảng phiếu kia (surround)." },
-    { lesson: "L3", term: "Weak Subjectivity", def: "Nhu cầu có một trusted checkpoint đủ gần khi client mới đồng bộ PoS để chống Long-Range Fork." },
-    { lesson: "L4", term: "UTXO vs Account", def: "UTXO tiêu thụ tờ cũ tạo tờ mới (dễ song song); Account sửa số dư tại chỗ (tiện cho smart contract)." },
-    { lesson: "L4", term: "Verkle Tree", def: "Cấu trúc cam kết dùng vector commitments giúp witness nhỏ hơn Merkle-Patricia Trie, thuận lợi cho stateless clients." },
-    { lesson: "L4", term: "OCC", def: "Optimistic Concurrency Control: chạy song song suy đoán trước, phát hiện xung đột thì hủy và chạy lại." },
-    { lesson: "L4", term: "Blob (EIP-4844)", def: "Gói dữ liệu tạm thời giá rẻ trên consensus layer cho Rollup đăng dữ liệu L2 (có cửa sổ lưu trữ giới hạn)." },
-    { lesson: "L4", term: "DAS (2D Reed-Solomon)", def: "Mở rộng ma trận k x k thành 2k x 2k; light client chỉ bốc ngẫu nhiên vài mẫu để phát hiện dữ liệu bị giấu." },
-    { lesson: "L5", term: "BIP-32 Hardened (')", def: "Dẫn xuất đưa khóa bí mật cha vào HMAC nên xpub cha không thể suy ra nhánh con, chặn đường rò rỉ khóa." },
-    { lesson: "L5", term: "Gap Limit", def: "Số địa chỉ trống liên tiếp tối đa (thường là 20) mà ví quét khi khôi phục trước khi dừng lại." },
-    { lesson: "L5", term: "ERC-4337 Paymaster", def: "Hợp đồng tài trợ gas thay user trong UserOperation; phải tự giới hạn tổng ngân sách và điều kiện eligibility." },
-    { lesson: "FE", term: "HTLC", def: "Hợp đồng khóa tiền bằng mã băm bí mật (hashlock) và thời hạn hoàn tiền (timelock), bắt buộc T_A > T_B." }
-  ],
-  myths: [
-    { myth: "Tiền nằm trong ứng dụng ví hoặc ví cứng của tôi.", truth: "Sai. Tiền luôn nằm trên sổ cái Blockchain; ví chỉ giữ chìa khóa và tạo yêu cầu ký." },
-    { myth: "Merkle proof chứng minh giao dịch hợp lệ và đã chốt vĩnh viễn.", truth: "Sai. Nó chỉ chứng minh giao dịch có mặt trong một Merkle root đã xác thực." },
-    { myth: "Chữ ký số hợp lệ nghĩa là giao dịch được phép thực thi.", truth: "Sai. Xác thực khóa (authentication) khác ủy quyền (authorization): còn phải qua kiểm tra role, nonce, domain, số dư và policy." },
-    { myth: "Gỡ app ví, ngắt dApp hoặc khôi phục seed sẽ hủy quyền rút token độc hại.", truth: "Sai. Token allowance nằm on-chain trong hợp đồng token; bắt buộc gửi giao dịch revoke on-chain." },
-    { myth: "ERC-2612 Permit có deadline 5 phút thì 5 phút sau allowance tự hết hạn.", truth: "Sai. Deadline chỉ chặn nộp tờ permit trễ; đã nộp thành công thì allowance tồn tại mãi cho đến khi dùng hết hoặc revoke." },
-    { myth: "Recovery đổi owner xong là mọi quyền cũ đều tự mất hết.", truth: "Sai. Chỉ owner credential cũ mất hiệu lực; session key, token allowance và web session vẫn còn sống nếu không thu hồi riêng." },
-    { myth: "Pipelining giúp từng block riêng lẻ được chốt nhanh hơn.", truth: "Sai. Pipelining tăng thông lượng (throughput), nhưng mỗi block vẫn phải đi đủ các chặng chứng nhận trước khi chốt." },
-    { myth: "W/3 trọng số slashable trong Casper FFG nghĩa là W/3 tiền chắc chắn bị đốt sạch.", truth: "Sai. Đó là trọng số bị phát hiện vi phạm; tiền thực bị đốt tùy quy tắc phạt, cửa sổ rút tiền và bằng chứng có lên chuỗi không." },
-    { myth: "Chuyển tiền L2 về L1 hay giữa hai chuỗi là nguyên tử mặc định.", truth: "Sai. Giao tiếp xuyên miền luôn bất đồng bộ, cần chờ finality, proof hoặc dùng HTLC kèm xử lý lỗi." },
-    { myth: "Dùng ví cứng là không bao giờ mất tiền.", truth: "Sai. Nếu bạn blind-sign (ký mù) hoặc ký nhầm approve/permit độc hại, ví cứng vẫn ngoan ngoãn ký hộ kẻ lừa." },
-    { myth: "Vừa bấm broadcast claim(s) trong Atomic Swap là cầm chắc ETH.", truth: "Sai. Publication khác Settlement: s lộ ngay trong mempool dù giao dịch có thể fail hoặc bị reorg." },
-    { myth: "Phạt tiền thật nặng là đủ thay thế chứng minh an toàn.", truth: "Sai. Động lực kinh tế chỉ hỗ trợ và tăng chi phí tấn công, không thay thế chứng minh Safety mật mã và đồng thuận." }
-  ]
+  formulas: [],
+  flashcards: [],
+  myths: []
 };

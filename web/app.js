@@ -34,6 +34,12 @@
 
   let state = loadState();
   let currentViewId = "lecture-1";
+  const openGroups = new Set();
+  const LEGACY_HASH_MAP = {
+    "lecture-3": "lecture-3-1",
+    "lecture-4": "lecture-4-1",
+    "lecture-5": "lecture-5-1"
+  };
 
   const navList = document.getElementById("lesson-nav-list");
   const lessonRoot = document.getElementById("lesson-root");
@@ -107,32 +113,97 @@
     xpText.textContent = `${xp} XP`;
   }
 
+  function getLessonById(id) {
+    return DATA.lessons.find((l) => l.id === id);
+  }
+
   function renderNav() {
     navList.innerHTML = "";
-    DATA.lessons.forEach((lesson) => {
+    DATA.navGroups.forEach((entry) => {
       const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const score = state.scores[lesson.id];
-      const passed = typeof score === "number" && score >= 4;
-      btn.className = "nav-item-btn" + (passed ? " completed" : "");
-      if (currentViewId === lesson.id) {
-        btn.setAttribute("aria-current", "page");
+
+      if (entry.type === "single") {
+        const lesson = getLessonById(entry.lessonId);
+        if (!lesson) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const score = state.scores[lesson.id];
+        const passed = typeof score === "number" && score >= 4;
+        btn.className = "nav-item-btn" + (passed ? " completed" : "");
+        if (currentViewId === lesson.id) {
+          btn.setAttribute("aria-current", "page");
+        }
+        const scoreText = typeof score === "number" ? `${score}/${lesson.quiz.length}` : "";
+        btn.innerHTML = `
+          <span class="nav-icon" aria-hidden="true">${passed ? "OK" : lesson.shortLabel}</span>
+          <span class="nav-text">
+            <span>${lesson.navTitle}</span>
+            <span class="nav-sub">${lesson.navSub}</span>
+          </span>
+          <span class="nav-score tabular">${scoreText}</span>
+        `;
+        btn.addEventListener("click", () => {
+          navigateTo(lesson.id);
+          closeMobileSidebar();
+        });
+        li.appendChild(btn);
+        navList.appendChild(li);
+        return;
       }
-      const scoreText = typeof score === "number" ? `${score}/${lesson.quiz.length}` : "";
-      btn.innerHTML = `
-        <span class="nav-icon" aria-hidden="true">${passed ? "OK" : lesson.shortLabel}</span>
-        <span class="nav-text">
-          <span>${lesson.navTitle}</span>
-          <span class="nav-sub">${lesson.navSub}</span>
-        </span>
-        <span class="nav-score tabular">${scoreText}</span>
-      `;
-      btn.addEventListener("click", () => {
-        navigateTo(lesson.id);
-        closeMobileSidebar();
+
+      // Nested submenu group using <details> / <summary>
+      const children = entry.lessonIds.map(getLessonById).filter(Boolean);
+      const passedCount = children.filter((l) => typeof state.scores[l.id] === "number" && state.scores[l.id] >= 4).length;
+      const hasActive = children.some((l) => l.id === currentViewId);
+      const allCompleted = passedCount === children.length && children.length > 0;
+      if (hasActive) openGroups.add(entry.id);
+
+      const details = document.createElement("details");
+      details.className = "nav-group" + (hasActive ? " has-active" : "") + (allCompleted ? " all-completed" : "");
+      details.open = openGroups.has(entry.id);
+      details.addEventListener("toggle", () => {
+        if (details.open) openGroups.add(entry.id);
+        else openGroups.delete(entry.id);
       });
-      li.appendChild(btn);
+
+      const summary = document.createElement("summary");
+      summary.className = "nav-group-summary";
+      summary.innerHTML = `
+        <span class="nav-icon" aria-hidden="true">${allCompleted ? "OK" : entry.icon}</span>
+        <span class="nav-text"><span>${entry.title}</span></span>
+        <span class="nav-group-count tabular">${passedCount}/${children.length}</span>
+        <span class="nav-group-toggle" aria-hidden="true"></span>
+      `;
+      details.appendChild(summary);
+
+      const subUl = document.createElement("ul");
+      subUl.className = "nav-sublist";
+      children.forEach((lesson) => {
+        const subLi = document.createElement("li");
+        const subBtn = document.createElement("button");
+        subBtn.type = "button";
+        const score = state.scores[lesson.id];
+        const passed = typeof score === "number" && score >= 4;
+        subBtn.className = "nav-sub-btn" + (passed ? " completed" : "");
+        if (currentViewId === lesson.id) {
+          subBtn.setAttribute("aria-current", "page");
+        }
+        const scoreText = typeof score === "number" ? `${score}/${lesson.quiz.length}` : "";
+        subBtn.innerHTML = `
+          <span class="nav-sub-icon" aria-hidden="true">${passed ? "OK" : lesson.shortLabel}</span>
+          <span class="nav-text"><span>${lesson.navTitle}</span></span>
+          <span class="nav-score tabular">${scoreText}</span>
+        `;
+        subBtn.addEventListener("click", () => {
+          navigateTo(lesson.id);
+          closeMobileSidebar();
+        });
+        subLi.appendChild(subBtn);
+        subUl.appendChild(subLi);
+      });
+
+      details.appendChild(subUl);
+      li.appendChild(details);
       navList.appendChild(li);
     });
 
@@ -427,7 +498,7 @@
     wrapper.innerHTML = `
       <header class="lesson-header">
         <h1 class="lesson-title">Ôn tập tổng hợp</h1>
-        <p class="lesson-summary">Luyện trí nhớ với 24 thẻ lật, kiểm tra lại 12 hiểu lầm kinh điển và tra cứu nhanh toàn bộ công thức quan trọng.</p>
+        <p class="lesson-summary">Luyện trí nhớ với ${DATA.flashcards.length} thẻ lật, kiểm tra lại ${DATA.myths.length} hiểu lầm kinh điển và tra cứu nhanh toàn bộ công thức quan trọng.</p>
       </header>
 
       <section class="content-section" aria-labelledby="fc-heading">
@@ -436,7 +507,7 @@
           <div class="control-field" style="max-inline-size: 260px;">
             <label for="fc-filter">Lọc theo bài giảng</label>
             <select id="fc-filter" class="pixel-select">
-              <option value="all">Tất cả (24 thẻ)</option>
+              <option value="all">Tất cả (${DATA.flashcards.length} thẻ)</option>
               <option value="L1">Lecture 1: Nền móng</option>
               <option value="L2">Lecture 2: Mạng P2P</option>
               <option value="L3">Lecture 3: BFT &amp; Casper</option>
@@ -445,7 +516,7 @@
               <option value="FE">Fair Exchange &amp; HTLC</option>
             </select>
           </div>
-          <span id="fc-counter" class="tabular">Thẻ 1 / 24</span>
+          <span id="fc-counter" class="tabular">Thẻ 1 / ${DATA.flashcards.length}</span>
         </div>
 
         <button type="button" class="flashcard-stage" id="fc-stage" aria-label="Lật thẻ nhớ">
@@ -549,7 +620,8 @@
     document.title = "Ôn tập tổng hợp | BLOCKCODEX";
   }
 
-  function navigateTo(viewId, skipHash) {
+  function navigateTo(rawViewId, skipHash) {
+    const viewId = LEGACY_HASH_MAP[rawViewId] || rawViewId;
     if (viewId === "review") {
       currentViewId = "review";
       renderReviewHub();
