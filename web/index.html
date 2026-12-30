@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOCKCODEX | Tự học Blockchain kiểu Pixel</title>
+  <meta name="description" content="Trang web tự học Blockchain từ con số 0 theo phong cách Pixel 16-bit, kèm mô phỏng tương tác, câu hỏi trắc nghiệm và sổ tay công thức.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở danh sách bài học" aria-expanded="false" aria-controls="lesson-sidebar">
+        <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
+          <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+          <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+        </svg>
+      </button>
+      <a href="#lecture-1" class="brand" id="brand-home">
+        <svg class="brand-logo" width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="1" width="14" height="14" fill="currentColor"/>
+          <rect x="3" y="3" width="4" height="4" fill="#F2B84B"/>
+          <rect x="9" y="3" width="4" height="4" fill="#6DA6FF"/>
+          <rect x="7" y="4" width="2" height="2" fill="#FFFDF7"/>
+          <rect x="3" y="9" width="4" height="4" fill="#4AD696"/>
+          <rect x="9" y="9" width="4" height="4" fill="#F2B84B"/>
+          <rect x="4" y="7" width="2" height="2" fill="#FFFDF7"/>
+          <rect x="10" y="7" width="2" height="2" fill="#FFFDF7"/>
+          <rect x="7" y="10" width="2" height="2" fill="#FFFDF7"/>
+        </svg>
+        <span class="brand-wordmark">BLOCKCODEX</span>
+      </a>
+    </div>
+
+    <div class="header-progress">
+      <label for="overall-progress" class="progress-label">
+        Tiến độ <span id="progress-text" class="tabular">0/6</span> · <span id="xp-text" class="tabular">0 XP</span>
+      </label>
+      <progress id="overall-progress" class="pixel-progress" value="0" max="6">0 trên 6 bài</progress>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="tool-btn" id="open-cheatsheet-btn" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="1" width="12" height="14" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="5" y="4" width="6" height="2" fill="currentColor"/>
+          <rect x="5" y="7" width="6" height="2" fill="currentColor"/>
+          <rect x="5" y="10" width="4" height="2" fill="currentColor"/>
+        </svg>
+        <span class="tool-btn-label">Công thức</span>
+      </button>
+      <button type="button" class="tool-btn" id="theme-toggle-btn" aria-pressed="false" aria-label="Bật chế độ tối">
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="6" width="4" height="4" fill="currentColor"/>
+          <rect x="7" y="2" width="2" height="2" fill="currentColor"/>
+          <rect x="7" y="12" width="2" height="2" fill="currentColor"/>
+          <rect x="2" y="7" width="2" height="2" fill="currentColor"/>
+          <rect x="12" y="7" width="2" height="2" fill="currentColor"/>
+          <rect x="3" y="3" width="2" height="2" fill="currentColor"/>
+          <rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+          <rect x="3" y="11" width="2" height="2" fill="currentColor"/>
+          <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+        </svg>
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" hidden>
+          <rect x="5" y="2" width="4" height="2" fill="currentColor"/>
+          <rect x="3" y="4" width="4" height="2" fill="currentColor"/>
+          <rect x="2" y="6" width="4" height="4" fill="currentColor"/>
+          <rect x="3" y="10" width="4" height="2" fill="currentColor"/>
+          <rect x="5" y="12" width="6" height="2" fill="currentColor"/>
+          <rect x="9" y="10" width="4" height="2" fill="currentColor"/>
+          <rect x="11" y="8" width="2" height="2" fill="currentColor"/>
+        </svg>
+        <span class="tool-btn-label" id="theme-toggle-label">Tối</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="workspace">
+    <aside class="lesson-sidebar" id="lesson-sidebar" aria-label="Bản đồ bài học">
+      <div class="sidebar-header-mobile">
+        <span class="sidebar-title">Danh sách bài</span>
+        <button type="button" class="icon-btn" id="close-sidebar-btn" aria-label="Đóng danh sách bài học">
+          <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M3 3h2v2H3zm2 2h2v2H5zm2 2h2v2H7zm2-2h2v2H9zm2-2h2v2h-2zM5 9h2v2H5zm-2 2h2v2H3zm6-2h2v2H9zm2 2h2v2h-2z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Danh sách bài học" class="lesson-nav">
+        <ul id="lesson-nav-list" class="lesson-nav-list"></ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="text-action-btn" id="reset-progress-btn">Xóa tiến độ đã lưu</button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="lesson-root" class="lesson-root"></div>
+    </main>
+  </div>
+
+  <dialog id="cheatsheet-dialog" class="pixel-dialog" aria-labelledby="cheatsheet-dialog-title">
+    <div class="dialog-header">
+      <h1 id="cheatsheet-dialog-title" class="dialog-title">Sổ tay công thức vàng</h1>
+      <button type="button" class="icon-btn" id="close-cheatsheet-btn" aria-label="Đóng sổ tay công thức">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M3 3h2v2H3zm2 2h2v2H5zm2 2h2v2H7zm2-2h2v2H9zm2-2h2v2h-2zM5 9h2v2H5zm-2 2h2v2H3zm6-2h2v2H9zm2 2h2v2h-2z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <search>
+        <form id="dialog-search-form" class="dialog-search-form">
+          <label for="dialog-formula-search" class="visually-hidden">Tìm công thức hoặc thuật ngữ</label>
+          <input type="search" id="dialog-formula-search" class="pixel-input" placeholder="Tìm nhanh: Quorum, Amdahl, HTLC, EIP-1559...">
+        </form>
+      </search>
+      <div id="dialog-formula-list" class="formula-table-wrap"></div>
+    </div>
+  </dialog>
+
+  <div id="live-announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
